@@ -1,0 +1,35 @@
+{
+  "version": "1.1",
+  "calibration": { "thresholds": { "possible": 0.15, "likely": 0.40, "extensive": 0.70 } },
+  "text_patterns": [
+    { "regex": "oppussingsobjekt", "weight": 0.45, "category": "explicit", "evidence_label": "explicit fixer-upper label" },
+    { "regex": "renoveringsobjekt", "weight": 0.45, "category": "explicit" },
+    { "regex": "totalrenovering kreves|må totalrenoveres", "weight": 0.50, "category": "explicit_severe" },
+    { "regex": "behov for oppgradering", "weight": 0.30, "category": "implicit" },
+    { "regex": "modernisering(s)?(behov)?", "weight": 0.25, "category": "implicit" },
+    { "regex": "dødsbo", "weight": 0.20, "category": "context" },
+    { "regex": "delvis (rehabilitert|renovert)", "weight": 0.10, "category": "context" },
+    { "regex": "originalt? (kjøkken|bad)|(kjøkken(et)?|bad(et)?) (er |fra )?original", "weight": 0.20, "category": "implicit", "evidence_label": "original kitchen/bathroom mention" }
+  ],
+  "negative_patterns": [
+    { "regex": "nyrenovert", "weight": -0.45, "category": "explicit_recent" },
+    { "regex": "totalrenovert\\s+(i\\s+)?\\d{4}", "weight": -0.55, "category": "explicit_recent" },
+    { "regex": "ny(tt)?\\s+(kjøkken|bad)", "weight": -0.20, "category": "feature_recent" },
+    { "regex": "moderne (standard|kjøkken|bad)", "weight": -0.15, "category": "feature_recent" }
+  ],
+  "structural_rules": [
+    {
+      "name": "old_with_low_ppm",
+      "byggeår_max": 1960,
+      "delta_pct_max": -15,
+      "weight": 0.30,
+      "evidence_label": "pre-1960 with > 15% below-market price"
+    },
+    {
+      "name": "very_old_no_modernization_mention",
+      "byggeår_max": 1940,
+      "absent_terms": ["nyrenovert", "modern", "oppgradert", "totalrenovert"],
+      "weight": 0.20
+    }
+  ]
+}

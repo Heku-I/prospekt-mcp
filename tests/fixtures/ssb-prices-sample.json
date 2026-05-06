@@ -1,0 +1,33 @@
+{
+  "version": "ssb_sample",
+  "fetched_at": "2026-05-06T12:00:00Z",
+  "source": {
+    "name": "SSB",
+    "table_id": "07241",
+    "url": "https://data.ssb.no/api/v0/no/table/07241",
+    "license": "NLOD",
+    "period": "2025Q4"
+  },
+  "data": {
+    "0301:leilighet": {
+      "kommune_code": "0301",
+      "kommune_name": "Oslo",
+      "property_type": "leilighet",
+      "granularity": "kommune",
+      "median_price_per_m2": 89500,
+      "p25_price_per_m2": 75000,
+      "p75_price_per_m2": 105000,
+      "n_observations": 4823
+    },
+    "fylke_03:enebolig": {
+      "fylke_code": "03",
+      "fylke_name": "Oslo",
+      "property_type": "enebolig",
+      "granularity": "fylke",
+      "median_price_per_m2": 78400,
+      "p25_price_per_m2": 65000,
+      "p75_price_per_m2": 92000,
+      "n_observations": 412
+    }
+  }
+}

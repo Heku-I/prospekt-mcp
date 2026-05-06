@@ -1,0 +1,3798 @@
+{
+  "version": "entur_2026_05",
+  "fetched_at": "2026-05-06T19:13:09.669Z",
+  "source": {
+    "name": "Entur Stop Place Register",
+    "url": "https://api.entur.io/stop-places/v1/graphql",
+    "license": "NLOD-compatible"
+  },
+  "stations": [
+    {
+      "id": "NSR:StopPlace:58289",
+      "name": "Solli",
+      "kind": "trikk",
+      "lat": 59.914768,
+      "lng": 10.717914,
+      "lines": [
+        "13",
+        "15",
+        "12",
+        "31",
+        "12N",
+        "21",
+        "30"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58288",
+      "name": "Thune",
+      "kind": "trikk",
+      "lat": 59.921848,
+      "lng": 10.687656,
+      "lines": [
+        "13B",
+        "20",
+        "31",
+        "13"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58287",
+      "name": "Skøyen",
+      "kind": "trikk",
+      "lat": 59.923345,
+      "lng": 10.681396,
+      "lines": [
+        "13",
+        "140",
+        "130"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58286",
+      "name": "Hoff",
+      "kind": "trikk",
+      "lat": 59.924939,
+      "lng": 10.675406,
+      "lines": [
+        "13B",
+        "40",
+        "13"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58285",
+      "name": "Lilleaker",
+      "kind": "trikk",
+      "lat": 59.920841,
+      "lng": 10.635895,
+      "lines": [
+        "13B",
+        "42",
+        "42N",
+        "23"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58282",
+      "name": "Haslum",
+      "kind": "t-bane",
+      "lat": 59.914994,
+      "lng": 10.563869,
+      "lines": [
+        "3",
+        "5",
+        "2",
+        "211",
+        "3B"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58281",
+      "name": "Bekkestua",
+      "kind": "t-bane",
+      "lat": 59.917247,
+      "lng": 10.589651,
+      "lines": [
+        "3B",
+        "216",
+        "140",
+        "211",
+        "212",
+        "214",
+        "213",
+        "230",
+        "145",
+        "140N",
+        "150E",
+        "150",
+        "220",
+        "3",
+        "2",
+        "5"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58280",
+      "name": "Jar",
+      "kind": "t-bane",
+      "lat": 59.926162,
+      "lng": 10.619059,
+      "lines": [
+        "3",
+        "2",
+        "5",
+        "3B"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:6294",
+      "name": "Gulleråsen",
+      "kind": "t-bane",
+      "lat": 59.955753,
+      "lng": 10.696762,
+      "lines": [
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:6299",
+      "name": "Skådalen",
+      "kind": "t-bane",
+      "lat": 59.961823,
+      "lng": 10.690739,
+      "lines": [
+        "1",
+        "3",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:61444",
+      "name": "Storgata",
+      "kind": "trikk",
+      "lat": 59.913938,
+      "lng": 10.75142,
+      "lines": [
+        "11N",
+        "12N",
+        "54",
+        "34",
+        "15",
+        "12",
+        "18",
+        "17"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:6298",
+      "name": "Vettakollen",
+      "kind": "t-bane",
+      "lat": 59.959888,
+      "lng": 10.695705,
+      "lines": [
+        "3",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58279",
+      "name": "Bjørnsletta",
+      "kind": "t-bane",
+      "lat": 59.927023,
+      "lng": 10.636729,
+      "lines": [
+        "42",
+        "42N",
+        "FB3",
+        "3",
+        "2",
+        "5"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58278",
+      "name": "Åsjordet",
+      "kind": "t-bane",
+      "lat": 59.92884,
+      "lng": 10.647613,
+      "lines": [
+        "3",
+        "5",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58277",
+      "name": "Østerås",
+      "kind": "t-bane",
+      "lat": 59.939461,
+      "lng": 10.608845,
+      "lines": [
+        "2",
+        "140",
+        "2N",
+        "2B",
+        "230",
+        "140N",
+        "235"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58276",
+      "name": "Eiksmarka",
+      "kind": "t-bane",
+      "lat": 59.947043,
+      "lng": 10.622964,
+      "lines": [
+        "140",
+        "2N",
+        "2B",
+        "230",
+        "140N",
+        "212",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58275",
+      "name": "Hovseter",
+      "kind": "t-bane",
+      "lat": 59.946404,
+      "lng": 10.655462,
+      "lines": [
+        "46X",
+        "46",
+        "1N",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58274",
+      "name": "Makrellbekken",
+      "kind": "t-bane",
+      "lat": 59.941707,
+      "lng": 10.673722,
+      "lines": [
+        "2",
+        "2N",
+        "2B"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58273",
+      "name": "Smestad",
+      "kind": "t-bane",
+      "lat": 59.937306,
+      "lng": 10.684011,
+      "lines": [
+        "45",
+        "2N",
+        "2B",
+        "40X",
+        "28",
+        "24",
+        "23",
+        "40",
+        "FB3",
+        "3",
+        "2",
+        "5"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58272",
+      "name": "Borgen",
+      "kind": "t-bane",
+      "lat": 59.93464,
+      "lng": 10.696102,
+      "lines": [
+        "2",
+        "3",
+        "5",
+        "28",
+        "45",
+        "2N",
+        "2B",
+        "40X"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58271",
+      "name": "Steinerud",
+      "kind": "t-bane",
+      "lat": 59.939141,
+      "lng": 10.704374,
+      "lines": [
+        "1N",
+        "1",
+        "3",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58270",
+      "name": "Vinderen",
+      "kind": "t-bane",
+      "lat": 59.942425,
+      "lng": 10.704643,
+      "lines": [
+        "46",
+        "3",
+        "1",
+        "2",
+        "1N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:6196",
+      "name": "Østhorn",
+      "kind": "t-bane",
+      "lat": 59.956649,
+      "lng": 10.750155,
+      "lines": [
+        "5"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58297",
+      "name": "Ekebergparken",
+      "kind": "trikk",
+      "lat": 59.897763,
+      "lng": 10.759647,
+      "lines": [
+        "19",
+        "13"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58293",
+      "name": "Oslo bussterminal",
+      "kind": "bus",
+      "lat": 59.911318,
+      "lng": 10.759488,
+      "lines": [
+        "300",
+        "400",
+        "100",
+        "390",
+        "110",
+        "NW150",
+        "126",
+        "540N",
+        "390E",
+        "NW180",
+        "FB25",
+        "VY450",
+        "VY190",
+        "VY146",
+        "VY148",
+        "NW192",
+        "VY170",
+        "NW130",
+        "VY123",
+        "VY66",
+        "VY175",
+        "VY6",
+        "200",
+        "169",
+        "515",
+        "380",
+        "VY1",
+        "9",
+        "505",
+        "500N",
+        "505E",
+        "FB5",
+        "500",
+        "550",
+        "613",
+        "N613",
+        "850",
+        "VY710",
+        "600",
+        "N132",
+        "900",
+        "FX651",
+        "875",
+        "FX650",
+        "N600",
+        "74",
+        "60",
+        "37",
+        "2N",
+        "34",
+        "3N",
+        "70N",
+        "5N",
+        "4N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58291",
+      "name": "Homansbyen",
+      "kind": "trikk",
+      "lat": 59.923035,
+      "lng": 10.726366,
+      "lines": [
+        "2N",
+        "1N",
+        "11N",
+        "17",
+        "19",
+        "18"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58290",
+      "name": "Riddervolds plass",
+      "kind": "trikk",
+      "lat": 59.918858,
+      "lng": 10.719545,
+      "lines": [
+        "21"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:60036",
+      "name": "Rosenborg",
+      "kind": "trikk",
+      "lat": 59.924169,
+      "lng": 10.723794,
+      "lines": [
+        "21"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:3700",
+      "name": "Lijordet",
+      "kind": "t-bane",
+      "lat": 59.941136,
+      "lng": 10.616618,
+      "lines": [
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:60179",
+      "name": "Welhavens gate",
+      "kind": "trikk",
+      "lat": 59.921511,
+      "lng": 10.730075,
+      "lines": [
+        "21",
+        "19N",
+        "2N",
+        "1N",
+        "11N",
+        "17",
+        "19",
+        "18"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59765",
+      "name": "Holstein",
+      "kind": "t-bane",
+      "lat": 59.960666,
+      "lng": 10.739865,
+      "lines": [
+        "5"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59766",
+      "name": "Holmenkollen",
+      "kind": "t-bane",
+      "lat": 59.960263,
+      "lng": 10.662881,
+      "lines": [
+        "3",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59646",
+      "name": "Høvik stasjon",
+      "kind": "train",
+      "lat": 59.900609,
+      "lng": 10.581706,
+      "lines": [
+        "L1",
+        "L2",
+        "270",
+        "FB25",
+        "260E",
+        "250N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59767",
+      "name": "Skogen",
+      "kind": "t-bane",
+      "lat": 59.975188,
+      "lng": 10.647557,
+      "lines": [
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59768",
+      "name": "Frognerseteren",
+      "kind": "t-bane",
+      "lat": 59.978602,
+      "lng": 10.676345,
+      "lines": [
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:6332",
+      "name": "Blindern",
+      "kind": "t-bane",
+      "lat": 59.940205,
+      "lng": 10.716174,
+      "lines": [
+        "5",
+        "4",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:4029",
+      "name": "Stortinget",
+      "kind": "t-bane",
+      "lat": 59.913437,
+      "lng": 10.743256,
+      "lines": [
+        "5",
+        "4",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59520",
+      "name": "Røa",
+      "kind": "t-bane",
+      "lat": 59.947382,
+      "lng": 10.643027,
+      "lines": [
+        "41",
+        "42",
+        "42N",
+        "FB3",
+        "2N",
+        "2B",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59763",
+      "name": "Voksenlia",
+      "kind": "t-bane",
+      "lat": 59.967027,
+      "lng": 10.654611,
+      "lines": [
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59764",
+      "name": "Ekraveien",
+      "kind": "t-bane",
+      "lat": 59.950611,
+      "lng": 10.637662,
+      "lines": [
+        "2N",
+        "2B",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:6340",
+      "name": "Universitetet Blindern",
+      "kind": "trikk",
+      "lat": 59.94205,
+      "lng": 10.72481,
+      "lines": [
+        "17",
+        "18"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59651",
+      "name": "Skøyen stasjon",
+      "kind": "train",
+      "lat": 59.922383,
+      "lng": 10.678512,
+      "lines": [
+        "13B",
+        "31",
+        "140",
+        "160",
+        "130",
+        "20",
+        "250",
+        "150",
+        "40",
+        "FLY1",
+        "R12",
+        "RE10",
+        "L1",
+        "R13",
+        "RE11",
+        "R14",
+        "L2",
+        "R21",
+        "FLY2",
+        "F5"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59895",
+      "name": "Avløs",
+      "kind": "t-bane",
+      "lat": 59.914026,
+      "lng": 10.550276,
+      "lines": [
+        "3",
+        "2",
+        "5",
+        "220",
+        "3B"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59654",
+      "name": "Stabekk stasjon",
+      "kind": "train",
+      "lat": 59.908421,
+      "lng": 10.607611,
+      "lines": [
+        "L1",
+        "FLY2",
+        "L2",
+        "R21",
+        "213",
+        "145",
+        "150",
+        "214"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:61989",
+      "name": "Nybrua",
+      "kind": "trikk",
+      "lat": 59.917044,
+      "lng": 10.758279,
+      "lines": [
+        "15",
+        "12",
+        "18",
+        "17",
+        "11N",
+        "12N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:6350",
+      "name": "Holmen",
+      "kind": "t-bane",
+      "lat": 59.946029,
+      "lng": 10.667379,
+      "lines": [
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:6233",
+      "name": "Frøen",
+      "kind": "t-bane",
+      "lat": 59.934582,
+      "lng": 10.709103,
+      "lines": [
+        "1",
+        "3",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:61633",
+      "name": "Øvre Slottsgate",
+      "kind": "trikk",
+      "lat": 59.911798,
+      "lng": 10.741697,
+      "lines": [
+        "15",
+        "13",
+        "12"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:63808",
+      "name": "Ringstabekk",
+      "kind": "t-bane",
+      "lat": 59.920146,
+      "lng": 10.604157,
+      "lines": [
+        "3",
+        "5",
+        "2",
+        "3B"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58357",
+      "name": "Birkelunden",
+      "kind": "trikk",
+      "lat": 59.927173,
+      "lng": 10.760961,
+      "lines": [
+        "15",
+        "18",
+        "12",
+        "30",
+        "11N",
+        "12N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58358",
+      "name": "Stortorvet",
+      "kind": "trikk",
+      "lat": 59.912961,
+      "lng": 10.745452,
+      "lines": [
+        "18",
+        "17",
+        "19",
+        "2N",
+        "1N",
+        "11N",
+        "19N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58353",
+      "name": "Bislett",
+      "kind": "trikk",
+      "lat": 59.9257,
+      "lng": 10.731151,
+      "lines": [
+        "18",
+        "17",
+        "19N",
+        "21",
+        "FB5",
+        "26"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58354",
+      "name": "Frogner stadion",
+      "kind": "trikk",
+      "lat": 59.927227,
+      "lng": 10.712719,
+      "lines": [
+        "20",
+        "12N",
+        "15",
+        "12"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58355",
+      "name": "Vigelandsparken",
+      "kind": "trikk",
+      "lat": 59.924564,
+      "lng": 10.708159,
+      "lines": [
+        "15",
+        "12",
+        "20",
+        "12N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58356",
+      "name": "Frogner plass",
+      "kind": "trikk",
+      "lat": 59.922167,
+      "lng": 10.704905,
+      "lines": [
+        "15",
+        "12",
+        "20",
+        "12N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:6261",
+      "name": "Gaustadalléen",
+      "kind": "trikk",
+      "lat": 59.945686,
+      "lng": 10.717591,
+      "lines": [
+        "18",
+        "17"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:60322",
+      "name": "Tullinløkka",
+      "kind": "trikk",
+      "lat": 59.916817,
+      "lng": 10.737197,
+      "lines": [
+        "19N",
+        "2N",
+        "1N",
+        "11N",
+        "18",
+        "17",
+        "19"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58361",
+      "name": "Elisenberg",
+      "kind": "trikk",
+      "lat": 59.919455,
+      "lng": 10.70876,
+      "lines": [
+        "15",
+        "12",
+        "12N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58362",
+      "name": "Lille Frogner allé",
+      "kind": "trikk",
+      "lat": 59.917923,
+      "lng": 10.712201,
+      "lines": [
+        "15",
+        "12",
+        "12N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58363",
+      "name": "Niels Juels gate",
+      "kind": "trikk",
+      "lat": 59.916332,
+      "lng": 10.715221,
+      "lines": [
+        "15",
+        "12",
+        "12N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59573",
+      "name": "Tåsen",
+      "kind": "t-bane",
+      "lat": 59.952802,
+      "lng": 10.751501,
+      "lines": [
+        "5",
+        "34",
+        "24",
+        "5B",
+        "23",
+        "FB3",
+        "4B"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58364",
+      "name": "Skillebekk",
+      "kind": "trikk",
+      "lat": 59.912814,
+      "lng": 10.711096,
+      "lines": [
+        "13"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58365",
+      "name": "Skarpsno",
+      "kind": "trikk",
+      "lat": 59.914323,
+      "lng": 10.702414,
+      "lines": [
+        "13"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58366",
+      "name": "Jernbanetorget",
+      "kind": "t-bane",
+      "lat": 59.911898,
+      "lng": 10.75038,
+      "lines": [
+        "74",
+        "31X",
+        "37",
+        "31",
+        "54",
+        "42N",
+        "12N",
+        "31E",
+        "5N",
+        "4N",
+        "60",
+        "3N",
+        "70N",
+        "19N",
+        "11N",
+        "15",
+        "19",
+        "12",
+        "17",
+        "13",
+        "18",
+        "70",
+        "70E",
+        "83N",
+        "30",
+        "81",
+        "81N",
+        "83",
+        "80E",
+        "2",
+        "5",
+        "4",
+        "3",
+        "1",
+        "80X",
+        "81X",
+        "84E",
+        "89",
+        "85",
+        "71",
+        "2N",
+        "1N",
+        "34",
+        "FB5"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58367",
+      "name": "Bjørvika",
+      "kind": "trikk",
+      "lat": 59.908077,
+      "lng": 10.7569,
+      "lines": [
+        "500",
+        "300",
+        "70",
+        "54",
+        "505",
+        "80X",
+        "83N",
+        "80E",
+        "81",
+        "74X",
+        "70E",
+        "515",
+        "400",
+        "81X",
+        "83",
+        "550",
+        "74",
+        "500N",
+        "540N",
+        "84E",
+        "19N",
+        "85",
+        "505E",
+        "81N",
+        "71",
+        "89",
+        "91",
+        "30",
+        "13",
+        "19"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58268",
+      "name": "Slemdal",
+      "kind": "t-bane",
+      "lat": 59.951011,
+      "lng": 10.694123,
+      "lines": [
+        "1",
+        "3",
+        "2",
+        "1N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58267",
+      "name": "Besserud",
+      "kind": "t-bane",
+      "lat": 59.957763,
+      "lng": 10.67387,
+      "lines": [
+        "1N",
+        "1",
+        "3",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58265",
+      "name": "Ullevål stadion",
+      "kind": "t-bane",
+      "lat": 59.947956,
+      "lng": 10.732505,
+      "lines": [
+        "4",
+        "2",
+        "5",
+        "25",
+        "5B",
+        "4B",
+        "19N",
+        "20",
+        "24",
+        "23",
+        "FB3",
+        "260E"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58264",
+      "name": "John Colletts plass",
+      "kind": "trikk",
+      "lat": 59.940291,
+      "lng": 10.729592,
+      "lines": [
+        "19N",
+        "25",
+        "5B",
+        "4B",
+        "18",
+        "17"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58263",
+      "name": "Ullevål sykehus",
+      "kind": "trikk",
+      "lat": 59.936013,
+      "lng": 10.732532,
+      "lines": [
+        "19N",
+        "25",
+        "28",
+        "20",
+        "FB1",
+        "18",
+        "17"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58262",
+      "name": "Adamstuen",
+      "kind": "trikk",
+      "lat": 59.932713,
+      "lng": 10.73474,
+      "lines": [
+        "18",
+        "17",
+        "19N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58261",
+      "name": "Stensgata",
+      "kind": "trikk",
+      "lat": 59.929552,
+      "lng": 10.733015,
+      "lines": [
+        "19N",
+        "17",
+        "18"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58260",
+      "name": "Dalsbergstien",
+      "kind": "trikk",
+      "lat": 59.923537,
+      "lng": 10.731604,
+      "lines": [
+        "19N",
+        "FB5"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59222",
+      "name": "Vippetangen ferjeterminal",
+      "kind": "bus",
+      "lat": 59.902966,
+      "lng": 10.743266,
+      "lines": [
+        "NW150"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58269",
+      "name": "Ris",
+      "kind": "t-bane",
+      "lat": 59.948069,
+      "lng": 10.7046,
+      "lines": [
+        "3",
+        "1",
+        "2",
+        "1N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:6289",
+      "name": "Gråkammen",
+      "kind": "t-bane",
+      "lat": 59.955038,
+      "lng": 10.701613,
+      "lines": [
+        "3",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58381",
+      "name": "Majorstuen",
+      "kind": "t-bane",
+      "lat": 59.929213,
+      "lng": 10.71634,
+      "lines": [
+        "2B",
+        "45",
+        "FB1",
+        "2N",
+        "40X",
+        "28",
+        "20",
+        "5B",
+        "4B",
+        "46",
+        "1N",
+        "25",
+        "19",
+        "15",
+        "12",
+        "12N",
+        "11N",
+        "2",
+        "5",
+        "4",
+        "3",
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58382",
+      "name": "Aker brygge",
+      "kind": "trikk",
+      "lat": 59.910729,
+      "lng": 10.729592,
+      "lines": [
+        "15",
+        "12",
+        "13",
+        "B2",
+        "B1X",
+        "B1",
+        "B10",
+        "B21",
+        "B20",
+        "B22"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58259",
+      "name": "Schous plass",
+      "kind": "trikk",
+      "lat": 59.920837,
+      "lng": 10.759309,
+      "lines": [
+        "15",
+        "18",
+        "12"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58258",
+      "name": "Olaf Ryes plass",
+      "kind": "trikk",
+      "lat": 59.922938,
+      "lng": 10.759215,
+      "lines": [
+        "15",
+        "18",
+        "12"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58843",
+      "name": "Blommenholm stasjon",
+      "kind": "train",
+      "lat": 59.897034,
+      "lng": 10.554895,
+      "lines": [
+        "L1",
+        "L2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58856",
+      "name": "Lysaker stasjon",
+      "kind": "train",
+      "lat": 59.913205,
+      "lng": 10.637359,
+      "lines": [
+        "L1",
+        "L2",
+        "R21",
+        "RE10",
+        "FLY2",
+        "R12",
+        "RE11",
+        "R13",
+        "F5",
+        "R14",
+        "FLY1",
+        "RX11",
+        "140",
+        "160",
+        "160E",
+        "150E",
+        "150",
+        "250",
+        "250N",
+        "140E",
+        "265E",
+        "130",
+        "140N",
+        "130N",
+        "250E",
+        "255E",
+        "NW180",
+        "VY450",
+        "NW150",
+        "VY175",
+        "VY190",
+        "VY1",
+        "31E",
+        "31",
+        "200",
+        "NW192",
+        "VY170",
+        "42",
+        "42N",
+        "169",
+        "81",
+        "FB25",
+        "31X",
+        "VY66",
+        "FX650",
+        "FX651",
+        "VY710"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59705",
+      "name": "Sognsvann",
+      "kind": "t-bane",
+      "lat": 59.96732,
+      "lng": 10.73375,
+      "lines": [
+        "5",
+        "5B"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59706",
+      "name": "Kringsjå",
+      "kind": "t-bane",
+      "lat": 59.963797,
+      "lng": 10.734689,
+      "lines": [
+        "5B",
+        "19N",
+        "5"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:6503",
+      "name": "Montebello",
+      "kind": "t-bane",
+      "lat": 59.93483,
+      "lng": 10.666415,
+      "lines": [
+        "3",
+        "5",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:6509",
+      "name": "Ullernåsen",
+      "kind": "t-bane",
+      "lat": 59.931488,
+      "lng": 10.655979,
+      "lines": [
+        "3",
+        "5",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59833",
+      "name": "Tinghuset",
+      "kind": "trikk",
+      "lat": 59.915183,
+      "lng": 10.741268,
+      "lines": [
+        "18",
+        "19",
+        "17",
+        "2N",
+        "1N",
+        "11N",
+        "19N",
+        "FB5"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59600",
+      "name": "Forskningsparken",
+      "kind": "t-bane",
+      "lat": 59.943756,
+      "lng": 10.721023,
+      "lines": [
+        "18",
+        "17",
+        "5",
+        "4",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59601",
+      "name": "Dronningens gate",
+      "kind": "trikk",
+      "lat": 59.910525,
+      "lng": 10.746901,
+      "lines": [
+        "15",
+        "13",
+        "12"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59602",
+      "name": "Ruseløkka",
+      "kind": "trikk",
+      "lat": 59.912856,
+      "lng": 10.724107,
+      "lines": [
+        "15",
+        "12",
+        "13"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59603",
+      "name": "Nobels gate",
+      "kind": "trikk",
+      "lat": 59.917652,
+      "lng": 10.698248,
+      "lines": [
+        "13"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58403",
+      "name": "Bogstadveien",
+      "kind": "trikk",
+      "lat": 59.926222,
+      "lng": 10.721508,
+      "lines": [
+        "19",
+        "2N",
+        "1N",
+        "11N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58404",
+      "name": "Nationaltheatret",
+      "kind": "t-bane",
+      "lat": 59.914994,
+      "lng": 10.7322,
+      "lines": [
+        "VY1",
+        "160E",
+        "140E",
+        "150E",
+        "265E",
+        "30",
+        "31",
+        "42N",
+        "70",
+        "83N",
+        "12N",
+        "81",
+        "81N",
+        "31X",
+        "37",
+        "70E",
+        "250",
+        "250N",
+        "255E",
+        "250E",
+        "140N",
+        "160",
+        "130N",
+        "150",
+        "2",
+        "5",
+        "4",
+        "3",
+        "1",
+        "RE11",
+        "RE10",
+        "R12",
+        "R14",
+        "R13",
+        "L1",
+        "L2",
+        "FLY1",
+        "R21",
+        "RX11",
+        "FLY2",
+        "F5",
+        "15",
+        "13"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58405",
+      "name": "Frydenlund",
+      "kind": "trikk",
+      "lat": 59.920872,
+      "lng": 10.733114,
+      "lines": [
+        "17",
+        "19",
+        "18",
+        "2N",
+        "FB5",
+        "1N",
+        "11N",
+        "19N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58407",
+      "name": "Holbergs plass",
+      "kind": "trikk",
+      "lat": 59.918739,
+      "lng": 10.734538,
+      "lines": [
+        "37",
+        "130N",
+        "160",
+        "140N",
+        "150",
+        "17",
+        "19",
+        "18",
+        "2N",
+        "1N",
+        "11N",
+        "19N",
+        "FB5"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59738",
+      "name": "Berg",
+      "kind": "t-bane",
+      "lat": 59.951481,
+      "lng": 10.744747,
+      "lines": [
+        "24",
+        "5B",
+        "23",
+        "FB3",
+        "4B",
+        "5"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:4245",
+      "name": "Kontraskjæret",
+      "kind": "trikk",
+      "lat": 59.91089,
+      "lng": 10.735779,
+      "lines": [
+        "12"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:6302",
+      "name": "Midtstuen",
+      "kind": "t-bane",
+      "lat": 59.961323,
+      "lng": 10.68302,
+      "lines": [
+        "1",
+        "3",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59519",
+      "name": "Gaustad",
+      "kind": "t-bane",
+      "lat": 59.946103,
+      "lng": 10.71093,
+      "lines": [
+        "24",
+        "FB3",
+        "40X",
+        "260E",
+        "23",
+        "40",
+        "1N",
+        "3",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59872",
+      "name": "Oslo S",
+      "kind": "train",
+      "lat": 59.910357,
+      "lng": 10.753051,
+      "lines": [
+        "RE20",
+        "R23",
+        "R22",
+        "L2",
+        "F4",
+        "F6",
+        "F1",
+        "R12",
+        "L1",
+        "RE11",
+        "R14",
+        "RX11",
+        "R21",
+        "R13",
+        "FLY2",
+        "70",
+        "R31",
+        "R23x",
+        "RX20",
+        "IC",
+        "F5",
+        "RE10",
+        "R13x",
+        "RE30",
+        "FLY1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:61069",
+      "name": "Abbediengen",
+      "kind": "trikk",
+      "lat": 59.92524,
+      "lng": 10.667349,
+      "lines": [
+        "13",
+        "13B"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:61073",
+      "name": "Furulund",
+      "kind": "trikk",
+      "lat": 59.920173,
+      "lng": 10.650025,
+      "lines": [
+        "13B",
+        "13"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:61071",
+      "name": "Ullern",
+      "kind": "trikk",
+      "lat": 59.924462,
+      "lng": 10.659589,
+      "lines": [
+        "13B",
+        "13"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:64352",
+      "name": "Gjønnes",
+      "kind": "t-bane",
+      "lat": 59.914909,
+      "lng": 10.580488,
+      "lines": [
+        "3",
+        "5",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58189",
+      "name": "Carl Berners plass",
+      "kind": "t-bane",
+      "lat": 59.926144,
+      "lng": 10.7763,
+      "lines": [
+        "21",
+        "FB5",
+        "20",
+        "28",
+        "FB1",
+        "26",
+        "17",
+        "31",
+        "390",
+        "126",
+        "390E",
+        "380",
+        "31E",
+        "2",
+        "5"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58185",
+      "name": "Sandaker senter",
+      "kind": "trikk",
+      "lat": 59.939031,
+      "lng": 10.768812,
+      "lines": [
+        "15",
+        "18",
+        "12",
+        "11N",
+        "12N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58299",
+      "name": "Holtet",
+      "kind": "trikk",
+      "lat": 59.881627,
+      "lng": 10.784465,
+      "lines": [
+        "74",
+        "19N",
+        "13",
+        "19"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58298",
+      "name": "Sportsplassen",
+      "kind": "trikk",
+      "lat": 59.886077,
+      "lng": 10.774136,
+      "lines": [
+        "13",
+        "19"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58296",
+      "name": "Oslo Hospital",
+      "kind": "trikk",
+      "lat": 59.903165,
+      "lng": 10.767495,
+      "lines": [
+        "13",
+        "19"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59604",
+      "name": "Tøyen",
+      "kind": "t-bane",
+      "lat": 59.915031,
+      "lng": 10.776247,
+      "lines": [
+        "20",
+        "60",
+        "5",
+        "4",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59605",
+      "name": "Nydalen",
+      "kind": "t-bane",
+      "lat": 59.949063,
+      "lng": 10.766848,
+      "lines": [
+        "4",
+        "2",
+        "5",
+        "51",
+        "58",
+        "30",
+        "56",
+        "37",
+        "56B",
+        "4B"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59615",
+      "name": "Kjelsås",
+      "kind": "trikk",
+      "lat": 59.964219,
+      "lng": 10.784937,
+      "lines": [
+        "15",
+        "12"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58406",
+      "name": "Sinsenkrysset",
+      "kind": "trikk",
+      "lat": 59.938133,
+      "lng": 10.784755,
+      "lines": [
+        "24",
+        "23",
+        "FB3",
+        "31",
+        "58",
+        "390",
+        "390E",
+        "380",
+        "FB1",
+        "26",
+        "17"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58197",
+      "name": "Brynseng",
+      "kind": "t-bane",
+      "lat": 59.909427,
+      "lng": 10.813497,
+      "lines": [
+        "2",
+        "3",
+        "1",
+        "4",
+        "5",
+        "23",
+        "3N",
+        "4N",
+        "4B",
+        "24"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58196",
+      "name": "Grefsenveien",
+      "kind": "trikk",
+      "lat": 59.942626,
+      "lng": 10.773224,
+      "lines": [
+        "15",
+        "18",
+        "12",
+        "11N",
+        "12N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58195",
+      "name": "Storo",
+      "kind": "t-bane",
+      "lat": 59.94527,
+      "lng": 10.778637,
+      "lines": [
+        "15",
+        "18",
+        "12",
+        "23",
+        "24",
+        "FB3",
+        "91",
+        "56",
+        "56B",
+        "11N",
+        "12N",
+        "4",
+        "2",
+        "5"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58194",
+      "name": "Økern",
+      "kind": "t-bane",
+      "lat": 59.928324,
+      "lng": 10.806609,
+      "lines": [
+        "5",
+        "4",
+        "126",
+        "60",
+        "23",
+        "24",
+        "345",
+        "28",
+        "FB3",
+        "125E",
+        "5N",
+        "67"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58191",
+      "name": "Hasle",
+      "kind": "t-bane",
+      "lat": 59.923903,
+      "lng": 10.793032,
+      "lines": [
+        "5",
+        "21",
+        "FB5",
+        "5N",
+        "126",
+        "60",
+        "28"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58190",
+      "name": "Sofienberg",
+      "kind": "trikk",
+      "lat": 59.922996,
+      "lng": 10.771759,
+      "lines": [
+        "17"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:61268",
+      "name": "Sinsen T",
+      "kind": "t-bane",
+      "lat": 59.936978,
+      "lng": 10.781837,
+      "lines": [
+        "58",
+        "31",
+        "390",
+        "390E",
+        "380",
+        "FB1",
+        "26",
+        "5",
+        "4",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58309",
+      "name": "Grefsen stadion",
+      "kind": "trikk",
+      "lat": 59.960075,
+      "lng": 10.784728,
+      "lines": [
+        "25",
+        "11N",
+        "12N",
+        "15",
+        "12"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58308",
+      "name": "Grefsenplatået",
+      "kind": "trikk",
+      "lat": 59.955962,
+      "lng": 10.785736,
+      "lines": [
+        "11N",
+        "12N",
+        "15",
+        "12"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58307",
+      "name": "Glads vei",
+      "kind": "trikk",
+      "lat": 59.952301,
+      "lng": 10.785331,
+      "lines": [
+        "15",
+        "12",
+        "11N",
+        "12N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58306",
+      "name": "Doktor Smiths vei",
+      "kind": "trikk",
+      "lat": 59.949791,
+      "lng": 10.790149,
+      "lines": [
+        "15",
+        "12",
+        "11N",
+        "12N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58305",
+      "name": "Disen",
+      "kind": "trikk",
+      "lat": 59.946291,
+      "lng": 10.787606,
+      "lines": [
+        "15",
+        "12",
+        "11N",
+        "12N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59516",
+      "name": "Helsfyr",
+      "kind": "t-bane",
+      "lat": 59.912673,
+      "lng": 10.801052,
+      "lines": [
+        "37",
+        "68",
+        "VY123",
+        "FB5",
+        "470E",
+        "20",
+        "2N",
+        "3N",
+        "4N",
+        "4B",
+        "76",
+        "23",
+        "110E",
+        "115E",
+        "66",
+        "21",
+        "3B",
+        "300",
+        "100",
+        "110",
+        "300E",
+        "400",
+        "400E",
+        "375",
+        "4",
+        "3",
+        "2",
+        "1",
+        "5",
+        "NW130"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59648",
+      "name": "Kjelsås stasjon",
+      "kind": "train",
+      "lat": 59.965973,
+      "lng": 10.782923,
+      "lines": [
+        "R31",
+        "RE30",
+        "54",
+        "25",
+        "11N",
+        "12N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59649",
+      "name": "Nydalen stasjon",
+      "kind": "train",
+      "lat": 59.951841,
+      "lng": 10.771837,
+      "lines": [
+        "R31",
+        "RE30",
+        "23",
+        "24",
+        "FB3"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59762",
+      "name": "Ensjø",
+      "kind": "t-bane",
+      "lat": 59.914059,
+      "lng": 10.787276,
+      "lines": [
+        "4B",
+        "3B",
+        "5N",
+        "4",
+        "3",
+        "2",
+        "1",
+        "5"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58310",
+      "name": "Kjelsåsalléen",
+      "kind": "trikk",
+      "lat": 59.962898,
+      "lng": 10.783821,
+      "lines": [
+        "11N",
+        "12N",
+        "25",
+        "15",
+        "12"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59643",
+      "name": "Grefsen stasjon",
+      "kind": "trikk",
+      "lat": 59.94168,
+      "lng": 10.78079,
+      "lines": [
+        "18",
+        "15",
+        "17",
+        "R31",
+        "RE30",
+        "24",
+        "23",
+        "FB3"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:6580",
+      "name": "Jomfrubråten",
+      "kind": "trikk",
+      "lat": 59.888213,
+      "lng": 10.770829,
+      "lines": [
+        "19",
+        "13"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59652",
+      "name": "Tøyen stasjon",
+      "kind": "train",
+      "lat": 59.920452,
+      "lng": 10.780667,
+      "lines": [
+        "R31",
+        "60"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:61066",
+      "name": "Middelalderparken",
+      "kind": "trikk",
+      "lat": 59.906258,
+      "lng": 10.764453,
+      "lines": [
+        "13",
+        "19",
+        "70",
+        "54",
+        "19N",
+        "74",
+        "74X",
+        "71"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58246",
+      "name": "Karlsrud",
+      "kind": "t-bane",
+      "lat": 59.879726,
+      "lng": 10.805161,
+      "lines": [
+        "4B",
+        "4N",
+        "74",
+        "4",
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:6488",
+      "name": "Grønland",
+      "kind": "t-bane",
+      "lat": 59.912806,
+      "lng": 10.760162,
+      "lines": [
+        "2",
+        "5",
+        "4",
+        "3",
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58249",
+      "name": "Manglerud",
+      "kind": "t-bane",
+      "lat": 59.897521,
+      "lng": 10.812113,
+      "lines": [
+        "4",
+        "1",
+        "2",
+        "5",
+        "3",
+        "78B",
+        "78A",
+        "4B",
+        "FB11",
+        "4N",
+        "23"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58248",
+      "name": "Ryen",
+      "kind": "t-bane",
+      "lat": 59.895516,
+      "lng": 10.804785,
+      "lines": [
+        "4",
+        "2",
+        "1",
+        "3",
+        "5",
+        "71",
+        "70",
+        "70N",
+        "23",
+        "4N",
+        "FB11",
+        "4B"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58247",
+      "name": "Brattlikollen",
+      "kind": "t-bane",
+      "lat": 59.886574,
+      "lng": 10.800408,
+      "lines": [
+        "4",
+        "1",
+        "4B",
+        "4N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:61897",
+      "name": "Bryn stasjon",
+      "kind": "train",
+      "lat": 59.908572,
+      "lng": 10.818309,
+      "lines": [
+        "L1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:6024",
+      "name": "Sinsenterrassen",
+      "kind": "trikk",
+      "lat": 59.934152,
+      "lng": 10.779141,
+      "lines": [
+        "17"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:63284",
+      "name": "Løren",
+      "kind": "t-bane",
+      "lat": 59.929501,
+      "lng": 10.791315,
+      "lines": [
+        "4"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58257",
+      "name": "Biermanns gate",
+      "kind": "trikk",
+      "lat": 59.930444,
+      "lng": 10.761052,
+      "lines": [
+        "15",
+        "18",
+        "12",
+        "11N",
+        "12N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58256",
+      "name": "Torshov",
+      "kind": "trikk",
+      "lat": 59.934992,
+      "lng": 10.76489,
+      "lines": [
+        "15",
+        "18",
+        "12",
+        "20",
+        "FB1",
+        "11N",
+        "12N"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58255",
+      "name": "Rosenhoff",
+      "kind": "trikk",
+      "lat": 59.930345,
+      "lng": 10.778199,
+      "lines": [
+        "FB1",
+        "31",
+        "26",
+        "380",
+        "126",
+        "390E",
+        "390",
+        "31E",
+        "17"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58254",
+      "name": "Lakkegata skole",
+      "kind": "trikk",
+      "lat": 59.920591,
+      "lng": 10.768439,
+      "lines": [
+        "17"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58253",
+      "name": "Heimdalsgata",
+      "kind": "trikk",
+      "lat": 59.91837,
+      "lng": 10.760891,
+      "lines": [
+        "17"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58250",
+      "name": "Høyenhall",
+      "kind": "t-bane",
+      "lat": 59.9065,
+      "lng": 10.819554,
+      "lines": [
+        "23",
+        "3N",
+        "4N",
+        "4B",
+        "1",
+        "2",
+        "5",
+        "4",
+        "3"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:62308",
+      "name": "Alna stasjon",
+      "kind": "train",
+      "lat": 59.931839,
+      "lng": 10.834451,
+      "lines": [
+        "L1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:313",
+      "name": "Høybråten stasjon",
+      "kind": "train",
+      "lat": 59.948092,
+      "lng": 10.927655,
+      "lines": [
+        "L1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59704",
+      "name": "Vollebekk",
+      "kind": "t-bane",
+      "lat": 59.936139,
+      "lng": 10.831954,
+      "lines": [
+        "5N",
+        "FB3",
+        "67",
+        "345",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58857",
+      "name": "Lørenskog stasjon",
+      "kind": "train",
+      "lat": 59.944802,
+      "lng": 10.944604,
+      "lines": [
+        "L1",
+        "120",
+        "67"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:61582",
+      "name": "Linderud T",
+      "kind": "t-bane",
+      "lat": 59.94132,
+      "lng": 10.838868,
+      "lines": [
+        "60",
+        "5",
+        "4"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:6197",
+      "name": "Trosterud",
+      "kind": "t-bane",
+      "lat": 59.927175,
+      "lng": 10.865165,
+      "lines": [
+        "2",
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:5780",
+      "name": "Romsås",
+      "kind": "t-bane",
+      "lat": 59.962536,
+      "lng": 10.892702,
+      "lines": [
+        "5",
+        "4"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58198",
+      "name": "Hellerud",
+      "kind": "t-bane",
+      "lat": 59.910298,
+      "lng": 10.830996,
+      "lines": [
+        "2N",
+        "76",
+        "3B",
+        "3",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59620",
+      "name": "Grorud stasjon",
+      "kind": "train",
+      "lat": 59.950106,
+      "lng": 10.887827,
+      "lines": [
+        "L1",
+        "65",
+        "79",
+        "66",
+        "345",
+        "FB3",
+        "5N",
+        "67"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59517",
+      "name": "Tveita T",
+      "kind": "t-bane",
+      "lat": 59.913948,
+      "lng": 10.842264,
+      "lines": [
+        "2",
+        "1",
+        "69",
+        "58"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59518",
+      "name": "Ammerud",
+      "kind": "t-bane",
+      "lat": 59.95768,
+      "lng": 10.871752,
+      "lines": [
+        "FB1",
+        "31",
+        "380",
+        "126",
+        "68",
+        "390",
+        "62",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:5350",
+      "name": "Postterminalen vest",
+      "kind": "bus",
+      "lat": 59.940749,
+      "lng": 10.942296,
+      "lines": [
+        "67"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:5348",
+      "name": "Postterminalen øst",
+      "kind": "bus",
+      "lat": 59.94094,
+      "lng": 10.947967,
+      "lines": [
+        "120"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:5922",
+      "name": "Risløkka",
+      "kind": "t-bane",
+      "lat": 59.932473,
+      "lng": 10.822987,
+      "lines": [
+        "5",
+        "4"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59650",
+      "name": "Nyland stasjon",
+      "kind": "train",
+      "lat": 59.943983,
+      "lng": 10.87058,
+      "lines": [
+        "345",
+        "FB3",
+        "5N",
+        "67",
+        "L1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59653",
+      "name": "Haugenstua stasjon",
+      "kind": "train",
+      "lat": 59.951223,
+      "lng": 10.909735,
+      "lines": [
+        "L1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58224",
+      "name": "Ulsrud",
+      "kind": "t-bane",
+      "lat": 59.889627,
+      "lng": 10.849372,
+      "lines": [
+        "78B",
+        "78A",
+        "3",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58223",
+      "name": "Skøyenåsen",
+      "kind": "t-bane",
+      "lat": 59.89966,
+      "lng": 10.836596,
+      "lines": [
+        "78A",
+        "3N",
+        "78B",
+        "3",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58222",
+      "name": "Lindeberg",
+      "kind": "t-bane",
+      "lat": 59.93292,
+      "lng": 10.881797,
+      "lines": [
+        "2",
+        "1",
+        "2N",
+        "26",
+        "79"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58221",
+      "name": "Furuset",
+      "kind": "t-bane",
+      "lat": 59.940893,
+      "lng": 10.897515,
+      "lines": [
+        "2",
+        "1",
+        "65",
+        "100",
+        "64",
+        "2N",
+        "26",
+        "79"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58220",
+      "name": "Ellingsrudåsen",
+      "kind": "t-bane",
+      "lat": 59.936486,
+      "lng": 10.916859,
+      "lines": [
+        "26",
+        "2N",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:5810",
+      "name": "Kalbakken",
+      "kind": "t-bane",
+      "lat": 59.954565,
+      "lng": 10.8668,
+      "lines": [
+        "4",
+        "5"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58226",
+      "name": "Bogerud",
+      "kind": "t-bane",
+      "lat": 59.875663,
+      "lng": 10.841956,
+      "lines": [
+        "3",
+        "2",
+        "1",
+        "FB10",
+        "3N",
+        "79",
+        "76"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58225",
+      "name": "Bøler",
+      "kind": "t-bane",
+      "lat": 59.883942,
+      "lng": 10.84475,
+      "lines": [
+        "3",
+        "2",
+        "1",
+        "FB10",
+        "3N",
+        "58",
+        "76",
+        "79"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58213",
+      "name": "Haugerud",
+      "kind": "t-bane",
+      "lat": 59.92203,
+      "lng": 10.85475,
+      "lines": [
+        "69",
+        "2N",
+        "FB10",
+        "25",
+        "79",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58219",
+      "name": "Stovner",
+      "kind": "t-bane",
+      "lat": 59.961987,
+      "lng": 10.922846,
+      "lines": [
+        "5",
+        "4",
+        "120",
+        "5N",
+        "65",
+        "64"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58217",
+      "name": "Rommen",
+      "kind": "t-bane",
+      "lat": 59.962916,
+      "lng": 10.908651,
+      "lines": [
+        "5",
+        "4"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58216",
+      "name": "Grorud",
+      "kind": "t-bane",
+      "lat": 59.961166,
+      "lng": 10.882537,
+      "lines": [
+        "66",
+        "63",
+        "79",
+        "63N",
+        "380",
+        "390",
+        "68",
+        "62",
+        "31",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58215",
+      "name": "Veitvet",
+      "kind": "t-bane",
+      "lat": 59.94491,
+      "lng": 10.845587,
+      "lines": [
+        "4",
+        "5",
+        "FB1",
+        "31",
+        "26",
+        "25",
+        "380",
+        "126",
+        "390",
+        "31E"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58214",
+      "name": "Rødtvet",
+      "kind": "t-bane",
+      "lat": 59.950895,
+      "lng": 10.858333,
+      "lines": [
+        "31",
+        "390",
+        "25",
+        "126",
+        "380",
+        "31E",
+        "FB1",
+        "26",
+        "5",
+        "4"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:5968",
+      "name": "Godlia",
+      "kind": "t-bane",
+      "lat": 59.907148,
+      "lng": 10.835914,
+      "lines": [
+        "3",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59575",
+      "name": "Oppsal",
+      "kind": "t-bane",
+      "lat": 59.892749,
+      "lng": 10.840609,
+      "lines": [
+        "78A",
+        "58",
+        "3N",
+        "78B",
+        "3",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:62413",
+      "name": "Haukeland sjukehus",
+      "kind": "bybane",
+      "lat": 60.376454,
+      "lng": 5.359925,
+      "lines": [
+        "2",
+        "16E",
+        "12",
+        "6",
+        "5",
+        "NW420",
+        "27"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:29830",
+      "name": "Skjold",
+      "kind": "bybane",
+      "lat": 60.304057,
+      "lng": 5.333209,
+      "lines": [
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:31918",
+      "name": "Loddefjord terminal",
+      "kind": "bus",
+      "lat": 60.361849,
+      "lng": 5.235107,
+      "lines": [
+        "49",
+        "45",
+        "42",
+        "3",
+        "20",
+        "23",
+        "24",
+        "43",
+        "3E",
+        "41"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:30862",
+      "name": "Nonneseter",
+      "kind": "bybane",
+      "lat": 60.390115,
+      "lng": 5.332655,
+      "lines": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:30859",
+      "name": "Byparken",
+      "kind": "bybane",
+      "lat": 60.392001,
+      "lng": 5.325507,
+      "lines": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:29815",
+      "name": "Hop",
+      "kind": "bybane",
+      "lat": 60.326292,
+      "lng": 5.346686,
+      "lines": [
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:62356",
+      "name": "Bergen busstasjon",
+      "kind": "bybane",
+      "lat": 60.388106,
+      "lng": 5.334608,
+      "lines": [
+        "2",
+        "1",
+        "40",
+        "460",
+        "441",
+        "445",
+        "442",
+        "40E",
+        "50E",
+        "407",
+        "410",
+        "450",
+        "39",
+        "400",
+        "49",
+        "424",
+        "4E",
+        "300E",
+        "300",
+        "310",
+        "FB50",
+        "FB51",
+        "NW431",
+        "930",
+        "VY450",
+        "10",
+        "934",
+        "925",
+        "VY190",
+        "875",
+        "NW420",
+        "740",
+        "VY430",
+        "950",
+        "12",
+        "13",
+        "460E",
+        "450E",
+        "910",
+        "36",
+        "14",
+        "51",
+        "83",
+        "99",
+        "NW400",
+        "FX652",
+        "FX650",
+        "600",
+        "610",
+        "53",
+        "67",
+        "F4",
+        "6",
+        "19",
+        "5",
+        "30",
+        "37",
+        "42",
+        "86",
+        "28",
+        "4",
+        "18",
+        "15"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:62112",
+      "name": "Fyllingsdalen terminal",
+      "kind": "bybane",
+      "lat": 60.348972,
+      "lng": 5.288372,
+      "lines": [
+        "50E",
+        "18",
+        "4",
+        "48",
+        "5",
+        "14",
+        "FB50",
+        "FB51",
+        "49",
+        "22",
+        "46",
+        "24",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:61380",
+      "name": "Danmarks plass",
+      "kind": "bybane",
+      "lat": 60.374757,
+      "lng": 5.339774,
+      "lines": [
+        "NW400",
+        "51",
+        "600",
+        "67",
+        "53",
+        "14",
+        "83",
+        "99",
+        "610",
+        "740",
+        "26",
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:62128",
+      "name": "Fløen",
+      "kind": "bybane",
+      "lat": 60.381107,
+      "lng": 5.352933,
+      "lines": [
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:31984",
+      "name": "Storavatnet terminal",
+      "kind": "bus",
+      "lat": 60.371414,
+      "lng": 5.214906,
+      "lines": [
+        "23",
+        "40",
+        "441",
+        "460",
+        "20",
+        "450",
+        "445",
+        "442",
+        "407",
+        "410",
+        "400",
+        "480",
+        "424",
+        "448",
+        "454",
+        "465",
+        "49",
+        "23E",
+        "479",
+        "458"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:62125",
+      "name": "Mindemyren",
+      "kind": "bybane",
+      "lat": 60.365752,
+      "lng": 5.345101,
+      "lines": [
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:61529",
+      "name": "Jektevik terminal",
+      "kind": "bus",
+      "lat": 60.391692,
+      "lng": 5.311916,
+      "lines": [
+        "FB50",
+        "FB51"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59223",
+      "name": "Strandkaiterminalen",
+      "kind": "bus",
+      "lat": 60.395265,
+      "lng": 5.321607,
+      "lines": [
+        "86",
+        "FB50",
+        "FB51",
+        "490",
+        "890",
+        "190",
+        "2080",
+        "390",
+        "2075"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:62405",
+      "name": "Sletten senter",
+      "kind": "bybane",
+      "lat": 60.356548,
+      "lng": 5.358673,
+      "lines": [
+        "5",
+        "84",
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:62408",
+      "name": "Kristianborg",
+      "kind": "bybane",
+      "lat": 60.358097,
+      "lng": 5.341276,
+      "lines": [
+        "2",
+        "NW400",
+        "VY190",
+        "82",
+        "51",
+        "600",
+        "67",
+        "53",
+        "26",
+        "49",
+        "14",
+        "99",
+        "610"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:31901",
+      "name": "Sandeide terminal",
+      "kind": "bus",
+      "lat": 60.333832,
+      "lng": 5.266144,
+      "lines": [
+        "49",
+        "50E",
+        "FB50",
+        "FB51",
+        "22",
+        "24"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:62401",
+      "name": "Slettebakken",
+      "kind": "bybane",
+      "lat": 60.351408,
+      "lng": 5.359,
+      "lines": [
+        "5",
+        "84",
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:62400",
+      "name": "Sandslimarka",
+      "kind": "bybane",
+      "lat": 60.297317,
+      "lng": 5.275334,
+      "lines": [
+        "23",
+        "99",
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:30815",
+      "name": "Kleppestø terminal",
+      "kind": "bus",
+      "lat": 60.407406,
+      "lng": 5.226697,
+      "lines": [
+        "406",
+        "403",
+        "401",
+        "402",
+        "405",
+        "407",
+        "400",
+        "480",
+        "408"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:31374",
+      "name": "Kronstad",
+      "kind": "bybane",
+      "lat": 60.370659,
+      "lng": 5.348173,
+      "lines": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:31377",
+      "name": "Brann stadion",
+      "kind": "bybane",
+      "lat": 60.365821,
+      "lng": 5.351718,
+      "lines": [
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:30154",
+      "name": "Kokstad",
+      "kind": "bybane",
+      "lat": 60.293439,
+      "lng": 5.267561,
+      "lines": [
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:30159",
+      "name": "Kokstadflaten",
+      "kind": "bybane",
+      "lat": 60.291936,
+      "lng": 5.244435,
+      "lines": [
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:31388",
+      "name": "Fantoft",
+      "kind": "bybane",
+      "lat": 60.345947,
+      "lng": 5.352796,
+      "lines": [
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59849",
+      "name": "Lagunen terminal",
+      "kind": "bybane",
+      "lat": 60.298073,
+      "lng": 5.328157,
+      "lines": [
+        "53",
+        "99",
+        "64",
+        "65",
+        "52",
+        "67",
+        "61",
+        "600",
+        "NW400",
+        "FX650",
+        "VY190",
+        "FX652",
+        "62",
+        "60",
+        "22",
+        "26",
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59851",
+      "name": "Skjoldskiftet",
+      "kind": "bybane",
+      "lat": 60.312247,
+      "lng": 5.355071,
+      "lines": [
+        "73",
+        "70",
+        "610",
+        "74",
+        "99",
+        "741",
+        "740",
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58536",
+      "name": "Bergen lufthavn",
+      "kind": "bybane",
+      "lat": 60.287777,
+      "lng": 5.232555,
+      "lines": [
+        "1",
+        "FB55",
+        "FB50",
+        "FB51",
+        "NW431",
+        "NW400",
+        "NW420",
+        "23"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:60731",
+      "name": "Wergeland",
+      "kind": "bybane",
+      "lat": 60.360495,
+      "lng": 5.350771,
+      "lines": [
+        "83",
+        "49",
+        "610",
+        "740",
+        "10",
+        "82",
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58537",
+      "name": "Birkelandsskiftet terminal",
+      "kind": "bybane",
+      "lat": 60.288336,
+      "lng": 5.262137,
+      "lines": [
+        "99",
+        "50E",
+        "51",
+        "65",
+        "53",
+        "57",
+        "56",
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58538",
+      "name": "Sandslivegen",
+      "kind": "bybane",
+      "lat": 60.296153,
+      "lng": 5.286814,
+      "lines": [
+        "1",
+        "23",
+        "50E",
+        "23E",
+        "52",
+        "99"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58539",
+      "name": "Råstølen",
+      "kind": "bybane",
+      "lat": 60.300457,
+      "lng": 5.309494,
+      "lines": [
+        "1",
+        "99",
+        "22"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59983",
+      "name": "Bergen stasjon",
+      "kind": "train",
+      "lat": 60.390434,
+      "lng": 5.333511,
+      "lines": [
+        "F4",
+        "L4",
+        "R40"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58544",
+      "name": "Florida",
+      "kind": "bybane",
+      "lat": 60.381687,
+      "lng": 5.332999,
+      "lines": [
+        "12",
+        "13",
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58545",
+      "name": "Nygård",
+      "kind": "bybane",
+      "lat": 60.38432,
+      "lng": 5.332725,
+      "lines": [
+        "1",
+        "12",
+        "13"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58540",
+      "name": "Mårdalen",
+      "kind": "bybane",
+      "lat": 60.30908,
+      "lng": 5.345004,
+      "lines": [
+        "1",
+        "99"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58541",
+      "name": "Nesttun sentrum",
+      "kind": "bybane",
+      "lat": 60.317386,
+      "lng": 5.353515,
+      "lines": [
+        "1",
+        "16E",
+        "610",
+        "740",
+        "71",
+        "73",
+        "29",
+        "99",
+        "70",
+        "76"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58542",
+      "name": "Nesttun terminal",
+      "kind": "bybane",
+      "lat": 60.319706,
+      "lng": 5.352646,
+      "lines": [
+        "16E",
+        "71",
+        "20",
+        "610",
+        "29",
+        "70",
+        "73",
+        "75",
+        "83",
+        "99",
+        "76",
+        "740",
+        "74",
+        "934",
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:58543",
+      "name": "Paradis",
+      "kind": "bybane",
+      "lat": 60.336171,
+      "lng": 5.346799,
+      "lines": [
+        "20",
+        "83",
+        "610",
+        "740",
+        "934",
+        "1"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:62130",
+      "name": "Kaigaten",
+      "kind": "bybane",
+      "lat": 60.39181,
+      "lng": 5.326784,
+      "lines": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:30146",
+      "name": "Dolvik terminal",
+      "kind": "bus",
+      "lat": 60.308605,
+      "lng": 5.269027,
+      "lines": [
+        "23",
+        "50E",
+        "51",
+        "22",
+        "23E",
+        "99",
+        "52"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:63879",
+      "name": "Rognheim",
+      "kind": "trikk",
+      "lat": 63.399633,
+      "lng": 10.372341,
+      "lines": [
+        "9"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:469",
+      "name": "Lerkendal stasjon",
+      "kind": "train",
+      "lat": 63.413874,
+      "lng": 10.409237,
+      "lines": [
+        "R70"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59977",
+      "name": "Trondheim S",
+      "kind": "train",
+      "lat": 63.436279,
+      "lng": 10.399123,
+      "lines": [
+        "20",
+        "63",
+        "79",
+        "10",
+        "21",
+        "75",
+        "23",
+        "2",
+        "70",
+        "76",
+        "25",
+        "902",
+        "72",
+        "905",
+        "VY710",
+        "116",
+        "420",
+        "350",
+        "310",
+        "340",
+        "452",
+        "135",
+        "410",
+        "875",
+        "311",
+        "430",
+        "440",
+        "480",
+        "470",
+        "4101",
+        "F6",
+        "R60",
+        "F7",
+        "R70",
+        "R71"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:43978",
+      "name": "Bygrensen",
+      "kind": "trikk",
+      "lat": 63.418799,
+      "lng": 10.37562,
+      "lines": [
+        "9"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:144",
+      "name": "Skansen stasjon",
+      "kind": "train",
+      "lat": 63.431113,
+      "lng": 10.377746,
+      "lines": [
+        "R70",
+        "R60"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:62369",
+      "name": "Lilleby stasjon",
+      "kind": "train",
+      "lat": 63.439883,
+      "lng": 10.432629,
+      "lines": [
+        "R70",
+        "R60"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:60066",
+      "name": "Trondheim hurtigbåtterminal",
+      "kind": "bus",
+      "lat": 63.438067,
+      "lng": 10.39871,
+      "lines": [
+        "25",
+        "63",
+        "805",
+        "800",
+        "810"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:43633",
+      "name": "Belvedere",
+      "kind": "trikk",
+      "lat": 63.416168,
+      "lng": 10.376369,
+      "lines": [
+        "9"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:61169",
+      "name": "Marienborg stasjon",
+      "kind": "train",
+      "lat": 63.418211,
+      "lng": 10.382676,
+      "lines": [
+        "70",
+        "12",
+        "23",
+        "13",
+        "20",
+        "350",
+        "101",
+        "52",
+        "R60",
+        "452",
+        "R70"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:43197",
+      "name": "Nordre Hoem",
+      "kind": "trikk",
+      "lat": 63.405498,
+      "lng": 10.380999,
+      "lines": [
+        "9"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:62370",
+      "name": "Selsbakk stasjon",
+      "kind": "train",
+      "lat": 63.38921,
+      "lng": 10.372553,
+      "lines": [
+        "R60",
+        "R70"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:60886",
+      "name": "Breidablikk",
+      "kind": "trikk",
+      "lat": 63.412345,
+      "lng": 10.376775,
+      "lines": [
+        "23",
+        "13",
+        "101",
+        "52",
+        "9"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:60885",
+      "name": "Munkvoll",
+      "kind": "trikk",
+      "lat": 63.397624,
+      "lng": 10.359289,
+      "lines": [
+        "42",
+        "105",
+        "9"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:42659",
+      "name": "Kyvannet",
+      "kind": "trikk",
+      "lat": 63.404018,
+      "lng": 10.337817,
+      "lines": [
+        "9"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:393",
+      "name": "Leangen stasjon",
+      "kind": "train",
+      "lat": 63.437548,
+      "lng": 10.461623,
+      "lines": [
+        "R70",
+        "R60"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:271",
+      "name": "Lademoen stasjon",
+      "kind": "train",
+      "lat": 63.437226,
+      "lng": 10.416702,
+      "lines": [
+        "R70",
+        "R60"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:60890",
+      "name": "Ila",
+      "kind": "trikk",
+      "lat": 63.428741,
+      "lng": 10.367143,
+      "lines": [
+        "9",
+        "18",
+        "28",
+        "11",
+        "3",
+        "76",
+        "75",
+        "21",
+        "108",
+        "50",
+        "105"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:43772",
+      "name": "Ferstad",
+      "kind": "trikk",
+      "lat": 63.399557,
+      "lng": 10.34897,
+      "lines": [
+        "9"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:60892",
+      "name": "Skansen",
+      "kind": "trikk",
+      "lat": 63.429884,
+      "lng": 10.372931,
+      "lines": [
+        "11",
+        "18",
+        "21",
+        "75",
+        "108",
+        "3",
+        "114",
+        "28",
+        "76",
+        "105",
+        "R60",
+        "R70",
+        "53"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:42904",
+      "name": "Søndre Hoem",
+      "kind": "trikk",
+      "lat": 63.403278,
+      "lng": 10.381663,
+      "lines": [
+        "9"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:61665",
+      "name": "Rotvoll stasjon",
+      "kind": "train",
+      "lat": 63.436682,
+      "lng": 10.479991,
+      "lines": [
+        "R70",
+        "R60",
+        "R71"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:43696",
+      "name": "Bergsli gate",
+      "kind": "trikk",
+      "lat": 63.427485,
+      "lng": 10.367492,
+      "lines": [
+        "9"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:43330",
+      "name": "Nyveibakken",
+      "kind": "trikk",
+      "lat": 63.424321,
+      "lng": 10.372506,
+      "lines": [
+        "9"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:41939",
+      "name": "Ugla",
+      "kind": "trikk",
+      "lat": 63.400567,
+      "lng": 10.343937,
+      "lines": [
+        "9"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:8",
+      "name": "Paradis stasjon",
+      "kind": "train",
+      "lat": 58.956101,
+      "lng": 5.742198,
+      "lines": [
+        "L5"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:59853",
+      "name": "Stavanger bussterminal",
+      "kind": "bus",
+      "lat": 58.966444,
+      "lng": 5.73349,
+      "lines": [
+        "FB40",
+        "X44",
+        "11",
+        "X39",
+        "X31",
+        "100",
+        "1",
+        "VY190",
+        "FX650",
+        "NW192",
+        "FX652",
+        "NW400"
+      ]
+    },
+    {
+      "id": "NSR:StopPlace:61291",
+      "name": "Stavanger stasjon",
+      "kind": "train",
+      "lat": 58.966568,
+      "lng": 5.732616,
+      "lines": [
+        "L5",
+        "F5"
+      ]
+    }
+  ]
+}

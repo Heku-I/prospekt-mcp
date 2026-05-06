@@ -1,0 +1,58 @@
+{
+  "name": "prospekt-mcp",
+  "version": "0.2.0",
+  "description": "MCP server and structured property advisor for Norwegian listings (Hjem.no, Finn.no, TASS.no)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Heku-I/prospekt-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Heku-I/prospekt-mcp/issues"
+  },
+  "homepage": "https://github.com/Heku-I/prospekt-mcp#readme",
+  "bin": {
+    "prospekt-mcp": "dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "exports": "./dist/index.js",
+  "files": [
+    "dist",
+    "data",
+    "skills",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:live": "vitest run -c vitest.live.config.ts",
+    "validate:reference-data": "tsc -p tsconfig.json --noEmit && tsx scripts/validate-reference-data.ts",
+    "refresh:ssb-prices": "tsx scripts/refresh-ssb-prices.ts",
+    "refresh:transit-stations": "tsx scripts/refresh-transit-stations.ts",
+    "prepublishOnly": "npm run typecheck && npm run lint && npm test && npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "cheerio": "^1.0.0",
+    "env-paths": "^3.0.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "eslint": "^10.3.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.59.0",
+    "vitest": "^4.1.0"
+  }
+}

@@ -1,0 +1,30 @@
+# Build output
+dist/
+
+# Dependencies
+node_modules/
+
+# Coverage
+coverage/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Internal planning artifacts — NEVER commit
+bolig-v01-spec.md
+bolig-v01-plan-*.md
+_private/
+
+# Logs
+*.log
+
+# Env
+.env
+.env.local
+
+# Claude Code per-project MCP config (machine-specific paths)
+.mcp.json
+.claude/

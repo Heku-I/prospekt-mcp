@@ -1,0 +1,40 @@
+{
+  "version": "kommune_2024",
+  "source": {
+    "name": "SSB",
+    "klass_id": "131",
+    "url": "https://www.ssb.no/klass/klassifikasjoner/131"
+  },
+  "notes": "fylke_code reflects the SSB-assigned 2-digit prefix of ssb_code, not a globally unique fylke identifier. Akershus is currently represented under both '30' and '32' (post-2024 Viken split). For market-data fallback aggregation, prefer fylke_name as the canonical fylke identifier.",
+  "kommuner": [
+    { "name": "oslo", "ssb_code": "0301", "fylke_code": "03", "fylke_name": "Oslo", "aliases": [] },
+    { "name": "bergen", "ssb_code": "4601", "fylke_code": "46", "fylke_name": "Vestland", "aliases": [] },
+    { "name": "trondheim", "ssb_code": "5001", "fylke_code": "50", "fylke_name": "Trøndelag", "aliases": [] },
+    { "name": "stavanger", "ssb_code": "1103", "fylke_code": "11", "fylke_name": "Rogaland", "aliases": [] },
+    { "name": "bærum", "ssb_code": "3024", "fylke_code": "30", "fylke_name": "Akershus", "aliases": ["baerum"] },
+    { "name": "kristiansand", "ssb_code": "4204", "fylke_code": "42", "fylke_name": "Agder", "aliases": [] },
+    { "name": "drammen", "ssb_code": "3301", "fylke_code": "33", "fylke_name": "Buskerud", "aliases": [] },
+    { "name": "asker", "ssb_code": "3025", "fylke_code": "30", "fylke_name": "Akershus", "aliases": [] },
+    { "name": "lillestrøm", "ssb_code": "3030", "fylke_code": "30", "fylke_name": "Akershus", "aliases": ["lillestrom"] },
+    { "name": "sandnes", "ssb_code": "1108", "fylke_code": "11", "fylke_name": "Rogaland", "aliases": [] },
+    { "name": "tromsø", "ssb_code": "5501", "fylke_code": "55", "fylke_name": "Troms og Finnmark", "aliases": ["tromso"] },
+    { "name": "sarpsborg", "ssb_code": "3105", "fylke_code": "31", "fylke_name": "Østfold", "aliases": [] },
+    { "name": "skien", "ssb_code": "4003", "fylke_code": "40", "fylke_name": "Telemark", "aliases": [] },
+    { "name": "fredrikstad", "ssb_code": "3107", "fylke_code": "31", "fylke_name": "Østfold", "aliases": [] },
+    { "name": "larvik", "ssb_code": "3909", "fylke_code": "39", "fylke_name": "Vestfold", "aliases": [] },
+    { "name": "ålesund", "ssb_code": "1508", "fylke_code": "15", "fylke_name": "Møre og Romsdal", "aliases": ["alesund"] },
+    { "name": "tønsberg", "ssb_code": "3905", "fylke_code": "39", "fylke_name": "Vestfold", "aliases": ["tonsberg"] },
+    { "name": "sandefjord", "ssb_code": "3907", "fylke_code": "39", "fylke_name": "Vestfold", "aliases": [] },
+    { "name": "arendal", "ssb_code": "4203", "fylke_code": "42", "fylke_name": "Agder", "aliases": [] },
+    { "name": "bodø", "ssb_code": "1804", "fylke_code": "18", "fylke_name": "Nordland", "aliases": ["bodo"] },
+    { "name": "hamar", "ssb_code": "3403", "fylke_code": "34", "fylke_name": "Innlandet", "aliases": [] },
+    { "name": "lørenskog", "ssb_code": "3222", "fylke_code": "32", "fylke_name": "Akershus", "aliases": ["lorenskog"] },
+    { "name": "karmøy", "ssb_code": "1149", "fylke_code": "11", "fylke_name": "Rogaland", "aliases": ["karmoy"] },
+    { "name": "ullensaker", "ssb_code": "3209", "fylke_code": "32", "fylke_name": "Akershus", "aliases": [] },
+    { "name": "haugesund", "ssb_code": "1106", "fylke_code": "11", "fylke_name": "Rogaland", "aliases": [] },
+    { "name": "moss", "ssb_code": "3103", "fylke_code": "31", "fylke_name": "Østfold", "aliases": [] },
+    { "name": "lillehammer", "ssb_code": "3405", "fylke_code": "34", "fylke_name": "Innlandet", "aliases": [] },
+    { "name": "nordre follo", "ssb_code": "3207", "fylke_code": "32", "fylke_name": "Akershus", "aliases": ["nordrefollo"] },
+    { "name": "ringsaker", "ssb_code": "3411", "fylke_code": "34", "fylke_name": "Innlandet", "aliases": [] }
+  ]
+}

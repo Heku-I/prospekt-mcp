@@ -1,0 +1,15 @@
+{
+  "data": {
+    "results": {
+      "docs": [],
+      "metadata": {
+        "result_size": { "match_count": 0, "group_count": 0 },
+        "sort": "PUBLISHED_DESC",
+        "title": "Ingen treff",
+        "search_key": "SEARCH_ID_REALESTATE_HOMES",
+        "vertical": "REALESTATE",
+        "subvertical": "homes"
+      }
+    }
+  }
+}

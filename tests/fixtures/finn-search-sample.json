@@ -1,0 +1,73 @@
+{
+  "data": {
+    "results": {
+      "docs": [
+        {
+          "type": "realestate",
+          "id": "412345001",
+          "ad_id": 412345001,
+          "main_search_key": "SEARCH_ID_REALESTATE_HOMES",
+          "heading": "Lys 3-roms i Frogner",
+          "location": "Bygdøy allé 12, Oslo",
+          "coordinates": { "lat": 59.9183, "lon": 10.7156, "accuracy": 9 },
+          "price_suggestion": { "amount": 7500000, "currency_code": "NOK", "price_unit": "kr" },
+          "price_total": { "amount": 7800000, "currency_code": "NOK", "price_unit": "kr" },
+          "price_shared_cost": { "amount": 4500, "currency_code": "NOK", "price_unit": "kr" },
+          "area_range": { "size_from": 78, "size_to": 78, "unit": "m²", "description": "size" },
+          "number_of_bedrooms": 2,
+          "owner_type_description": "Selveier",
+          "property_type_description": "Leilighet",
+          "image": { "url": "https://images.finncdn.no/example/412345001/primary.jpg" },
+          "image_urls": [
+            "https://images.finncdn.no/example/412345001/primary.jpg",
+            "https://images.finncdn.no/example/412345001/2.jpg"
+          ],
+          "canonical_url": "https://www.finn.no/realestate/homes/ad.html?finnkode=412345001",
+          "timestamp": 1777925946000,
+          "viewing_times": ["2026-05-11T15:00:00.000+00:00"]
+        },
+        {
+          "type": "realestate",
+          "id": "412345002",
+          "ad_id": 412345002,
+          "heading": "Funkis-enebolig på Bekkestua",
+          "location": "Solveien 7, Bærum",
+          "coordinates": { "lat": 59.9214, "lon": 10.6014, "accuracy": 9 },
+          "price_suggestion": { "amount": 14500000, "currency_code": "NOK", "price_unit": "kr" },
+          "price_total": { "amount": 14600000, "currency_code": "NOK", "price_unit": "kr" },
+          "area_range": { "size_from": 220, "size_to": 220, "unit": "m²", "description": "size" },
+          "number_of_bedrooms": 5,
+          "owner_type_description": "Selveier",
+          "property_type_description": "Enebolig",
+          "image": { "url": "https://images.finncdn.no/example/412345002/primary.jpg" },
+          "canonical_url": "https://www.finn.no/realestate/homes/ad.html?finnkode=412345002",
+          "timestamp": 1777839546000
+        },
+        {
+          "type": "realestate",
+          "id": "412345003",
+          "ad_id": 412345003,
+          "heading": "Studiokollektiv på Grünerløkka",
+          "location": "Markveien 33, Oslo",
+          "coordinates": { "lat": 59.9242, "lon": 10.7569, "accuracy": 9 },
+          "price_suggestion": { "amount": 4200000, "currency_code": "NOK", "price_unit": "kr" },
+          "area_range": { "size_from": 32, "size_to": 32, "unit": "m²", "description": "size" },
+          "number_of_bedrooms": 1,
+          "owner_type_description": "Andel ",
+          "property_type_description": "Leilighet",
+          "image": { "url": "https://images.finncdn.no/example/412345003/primary.jpg" },
+          "canonical_url": "https://www.finn.no/realestate/homes/ad.html?finnkode=412345003",
+          "timestamp": 1777753146000
+        }
+      ],
+      "metadata": {
+        "result_size": { "match_count": 47, "group_count": 47 },
+        "sort": "PUBLISHED_DESC",
+        "title": "Oslo, alle priser",
+        "search_key": "SEARCH_ID_REALESTATE_HOMES",
+        "vertical": "REALESTATE",
+        "subvertical": "homes"
+      }
+    }
+  }
+}

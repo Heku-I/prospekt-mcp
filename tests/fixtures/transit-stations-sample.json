@@ -1,0 +1,11 @@
+{
+  "version": "entur_sample",
+  "fetched_at": "2026-05-06T12:00:00Z",
+  "source": { "name": "Entur Stop Place Register", "url": "https://api.entur.io/stop-places/v1/graphql", "license": "NLOD" },
+  "stations": [
+    { "id": "NSR:StopPlace:58410", "name": "Frogner T-bane", "kind": "t-bane", "lat": 59.9255, "lng": 10.7053, "lines": ["1","2"] },
+    { "id": "NSR:StopPlace:58411", "name": "Majorstuen", "kind": "t-bane", "lat": 59.9300, "lng": 10.7140, "lines": ["1","2","3","4","5"] },
+    { "id": "NSR:StopPlace:60000", "name": "Bergen Bystasjon", "kind": "bybane", "lat": 60.3905, "lng": 5.3290, "lines": ["1"] },
+    { "id": "NSR:StopPlace:59000", "name": "Oslo S", "kind": "train", "lat": 59.9111, "lng": 10.7506, "lines": [] }
+  ]
+}
