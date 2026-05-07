@@ -4,6 +4,37 @@ All notable changes to `prospekt-mcp` are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Geographic region filter** (`hard_filters.region`, `location.region` in `search_listings`): named regions resolve to kommune lists at search time. Initial regions: `greater_oslo_east`, `greater_oslo_west`, `greater_oslo_north`, `greater_oslo_south`, `greater_oslo_all`, `oslo_only`. Defined in `data/regions.json` with `include_regions` for transitive composition.
+- **Negative kommune filter** (`hard_filters.kommune_exclude`, `location.kommune_exclude`): drops merged listings whose `kommune` matches the exclude list (case-insensitive). Listings with `kommune: null` pass through.
+- **Title-based tag extraction**: tag-extraction now mines `listing.title` for cheap feature signals (garasje, terrasse, peis, sørvendt, etc.) so compact summaries surface some lifestyle signal even without `description` or `features`.
+- **`coarse_market_reference` flag** on the Value adviser: fires when market reference is kommune-level with `n_observations >= 1000` and `|delta| > 15%`. Signals that the citywide median masks neighborhood variance.
+- **`low_signal_compact_data` flag** on the Lifestyle adviser: fires when scoring on compact data with profile must_have/nice_to_have set. Signals that score is unreliable.
+- **Three new contrarian rules:**
+  - `intra_kommune_variance` (caution): warns when a top pick has the `coarse_market_reference` signal. Targets the Oslo-citywide-median artifact.
+  - `lifestyle_low_signal` (caution): warns when ≥half of Pareto-frontier listings were scored on compact data.
+  - `suspicious_non_residential` (caution): warns when a top pick has `bedrooms=0 + area_prom>200` or description matches `n(æ|ae)ring|forretning|kombinasjonsbygg|butikklokale`.
+
+### Changed
+
+- **Defense-in-depth post-filtering in `runSearch`**: listings are now strictly filtered against `bedrooms_min`, `area_min`, `area_max`, `property_type`, and `kommune_exclude` after portal merge. Listings with null fields pass through. Closes the gap where Finn's server-side `bedrooms_from` filter was inclusive of soverom-classification edge cases.
+- **Lifestyle adviser uses compact-aware coverage scoring**: missed must-haves on compact data are treated as unobservable (neutral 0.5) instead of absent (penalty 0.15 each), with reduced confidence (0.4 vs 1.0). Detailed listings retain the strict scoring.
+- **hjem.no health gate** switched from `one_shot` to `time_window` mode (5/15/30/60 min cooldowns with half-open probing), matching the finn gate. One transient failure no longer kills hjem for the entire process lifetime.
+- **`ToolContext` extended with `regions: RegionsData`**. Backward-compatible at the MCP boundary; only test code that constructs ToolContext manually needs updating.
+
+### Fixed
+
+- **`parseHjemSearchHtml` now throws `HjemParserError`** when the response is the post-2026-03 SPA shell (no JSON-LD ItemList present, page contains SPA root markers like `<div id="app">` or `<meta name="version" ...>`). The health gate trips, and the user sees a `fetch_failed` warning instead of mysteriously empty results. Until the parser is rewritten to handle JS-rendered hjem.no, the gate will keep tripping; this is honest now.
+
+### Known limitations (carry-forwards)
+
+- `data/ssb-prices.json` has no postnr-level entries despite the schema permitting it. SSB table 06035 doesn't publish postnr quartiles. The new `intra_kommune_variance` contrarian rule mitigates by warning the user.
+- `data/regions.json` references kommuner that aren't in `finn-kommune-codes.ts` (Nittedal, Lier, Nordre Follo, Ås, Frogn, Vestby, Nesodden, Nes, Gjerdrum, Nannestad, Hurdal, Aurskog-Høland, Enebakk, Rælingen, Lunner, Jevnaker, Gran). Region resolution still emits these to the kommune list; finn silently drops unmapped names. hjem (when restored) accepts kommune names directly. Track expansion of the finn code map as a good-first-issue PR.
+- `parseHjemSearchHtml` still requires JSON-LD ItemList to extract listings. Live hjem.no migrated to client-side rendering circa 2026-03; until the parser switches to a JS-rendering or API-based strategy, hjem returns no listings.
+
 ## [0.2.0] - 2026-05-06
 
 ### Added

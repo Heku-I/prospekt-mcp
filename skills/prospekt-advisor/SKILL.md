@@ -36,7 +36,7 @@ Triggers (English):
 Ask these 10 questions ONE AT A TIME — never batch them. Wait for the user's answer to each before asking the next. Reflect back your understanding briefly between questions to confirm.
 
 1. **Buy or rent?** → `query_type`
-2. **Where?** Specific kommuner (e.g. "Oslo", "Bærum"), or "anywhere in Greater Oslo"? → `hard_filters.kommune`
+2. **Where?** Three formats accepted: (a) specific kommuner like "Oslo, Bærum" → `hard_filters.kommune`; (b) a region key like `greater_oslo_east`, `greater_oslo_west`, `greater_oslo_north`, `greater_oslo_south`, `greater_oslo_all`, `oslo_only` → `hard_filters.region`; (c) kommuner to *avoid* like "anywhere except Asker, Drammen" → `hard_filters.kommune_exclude`. Combine if useful (e.g. region=`greater_oslo_all`, kommune_exclude=`["asker","drammen","lier"]` for east-side preference). Always ask the user to confirm the exclude list if you infer one from preferences.
 3. **Budget — what's your hard ceiling?** → `hard_filters.price_max`
 4. **Bedrooms minimum (and maximum if you have one)?** → `hard_filters.bedrooms_min`
 5. **Property type?** Leilighet / enebolig / rekkehus / tomannsbolig / hytte? → `hard_filters.property_type`
@@ -60,7 +60,9 @@ At session start, ask: "Saved profile? (yes / no / list)".
 
 ### Step 1: Search
 
-Call `search_listings` with `profile.hard_filters`. Set `limit: 50`, `sort: "newest"`. If results sparse (<10), widen one filter (e.g., increase `price_max` by 10%, or add adjacent kommuner) and warn the user.
+Call `search_listings` with `profile.hard_filters`. Set `limit: 50`, `sort: "newest"`. Pass `region`/`kommune`/`kommune_exclude` through `location` (the tool resolves regions to kommune lists server-side and post-filters excluded kommuner after merge). If results sparse (<10), widen one filter (e.g., increase `price_max` by 10%, or add adjacent kommuner) and warn the user.
+
+Surface `warnings[]` to the user verbatim if any portal returned a `disabled`, `circuit_open`, or `fetch_failed` warning. The result is partial in those cases.
 
 ### Step 2: Initial score (no diligence yet)
 

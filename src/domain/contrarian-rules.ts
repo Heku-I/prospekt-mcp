@@ -1,5 +1,10 @@
 import type { Profile } from "./profile.js";
 import type { ListingContext } from "./advisers/types.js";
+import {
+  COARSE_REFERENCE_N_THRESHOLD,
+  COARSE_REFERENCE_ABS_DELTA_PCT,
+} from "./advisers/types.js";
+import { isDetails } from "./tag-extraction.js";
 
 export type Challenge = {
   target: "top_pick" | "consensus" | "user_profile" | "market_assumption" | "process";
@@ -196,6 +201,100 @@ const vagueRenovationTopPick: Rule = {
   },
 };
 
+const intraKommuneVariance: Rule = {
+  name: "intra_kommune_variance",
+  evaluate(c) {
+    // Candidates: union of Pareto frontier and the top Value pick.
+    const candidateIds = new Set<string>(c.paretoFrontier);
+    const topValue = c.rankedByAdviser.value[0];
+    if (topValue) candidateIds.add(topValue);
+    if (candidateIds.size === 0) return null;
+
+    for (const id of candidateIds) {
+      const ctx = getListing(c, id);
+      if (!ctx?.market) continue;
+      const m = ctx.market;
+      if (m.granularity !== "kommune") continue;
+      if (m.n_comparables < COARSE_REFERENCE_N_THRESHOLD) continue;
+      if (Math.abs(m.delta_vs_median_pct) <= COARSE_REFERENCE_ABS_DELTA_PCT) continue;
+
+      const kommune = (ctx.listing as { kommune?: string }).kommune ?? "this kommune";
+      const deltaSign = m.delta_vs_median_pct < 0 ? "below" : "above";
+      const deltaAbs = Math.abs(m.delta_vs_median_pct).toFixed(0);
+      return {
+        target: "market_assumption", rule: "intra_kommune_variance", severity: "caution",
+        message:
+          `${kommune} has ${m.n_comparables} comparables across the entire kommune. ` +
+          `The median doesn't reflect neighborhood-level pricing. Listing ${id} shows ${deltaAbs}% ${deltaSign} ` +
+          `that median, which may be neighborhood positioning, not a deal/overpay signal. ` +
+          `Confirm against postnr-level comps before treating the discount as real.`,
+      };
+    }
+    return null;
+  },
+};
+
+const lifestyleLowSignal: Rule = {
+  name: "lifestyle_low_signal",
+  evaluate(c) {
+    const must = c.profile.must_have ?? [];
+    const nice = c.profile.nice_to_have ?? [];
+    if (must.length === 0 && nice.length === 0) return null;
+    if (c.paretoFrontier.length === 0) return null;
+
+    let compact = 0;
+    for (const id of c.paretoFrontier) {
+      const ctx = getListing(c, id);
+      if (!ctx) continue;
+      if (!isDetails(ctx.listing)) compact += 1;
+    }
+    if (compact * 2 < c.paretoFrontier.length) return null;
+
+    return {
+      target: "process", rule: "lifestyle_low_signal", severity: "caution",
+      message:
+        `${compact} of ${c.paretoFrontier.length} Pareto-frontier listings were scored on compact data ` +
+        `(no description, no features). Lifestyle scores reflect title and transit signals only — ` +
+        `pull get_listing_details on shortlisted picks before treating Lifestyle as authoritative.`,
+    };
+  },
+};
+
+const NON_RESIDENTIAL_TEXT = /n(æ|ae)ring|forretning|kombinasjonsbygg|butikklokale/i;
+
+const suspiciousNonResidential: Rule = {
+  name: "suspicious_non_residential",
+  evaluate(c) {
+    const candidates = new Set<string>(c.paretoFrontier);
+    for (const top of c.rankedByAdviser.value.slice(0, 3)) candidates.add(top);
+    if (candidates.size === 0) return null;
+
+    for (const id of candidates) {
+      const ctx = getListing(c, id);
+      if (!ctx) continue;
+      const beds = (ctx.listing as { bedrooms?: number | null }).bedrooms;
+      const area = (ctx.listing as { area_prom?: number | null }).area_prom;
+      const description = (ctx.listing as { description?: string }).description ?? "";
+
+      const layoutSuspicious = beds === 0 && typeof area === "number" && area > 200;
+      const textSuspicious = description.length > 0 && NON_RESIDENTIAL_TEXT.test(description);
+
+      if (!layoutSuspicious && !textSuspicious) continue;
+
+      const reason = textSuspicious
+        ? "the description mentions næring/forretning/kombinasjonsbygg"
+        : `${area} m² with ${beds} bedrooms looks like a non-residential layout`;
+      return {
+        target: "top_pick", rule: "suspicious_non_residential", severity: "caution",
+        message:
+          `Listing ${id} may be mixed-use or non-residential — ${reason}. ` +
+          `Verify the salgsoppgave classifies it as bolig before treating it as a normal house.`,
+      };
+    }
+    return null;
+  },
+};
+
 const ruleSet: Rule[] = [
   filterBiasKommune,
   priceFloorMissing,
@@ -206,6 +305,9 @@ const ruleSet: Rule[] = [
   emptyProfile,
   hotMarket,
   vagueRenovationTopPick,
+  intraKommuneVariance,
+  lifestyleLowSignal,
+  suspiciousNonResidential,
 ];
 
 export function evaluateContrarianRules(c: ContrarianContext): Challenge[] {

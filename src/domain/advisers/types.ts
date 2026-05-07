@@ -38,3 +38,10 @@ export type Adviser = {
 };
 
 export const BELOW_MARKET_THRESHOLD_PCT = -8;
+
+// Above this number of comparables, a single kommune-level median masks
+// neighborhood-scale price variation (Oslo n=8103, Bergen 2343, Trondheim 2191,
+// Bærum 1125, Stavanger 1017). When combined with a large absolute delta,
+// the below-market signal may reflect intra-kommune positioning, not a deal.
+export const COARSE_REFERENCE_N_THRESHOLD = 1000;
+export const COARSE_REFERENCE_ABS_DELTA_PCT = 15;

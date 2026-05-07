@@ -87,6 +87,8 @@ export type SearchCriteria = {
   bedrooms_min?: number;
   property_type?: PropertyType[];
   ownership_type?: OwnershipType[];
+  /** Kommune names to drop after merge. Case-insensitive. Listings with null kommune pass through. */
+  kommune_exclude?: string[];
   sort: Sort;
   limit: number;
 };

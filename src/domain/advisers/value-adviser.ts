@@ -1,5 +1,9 @@
 import type { Adviser, AdviserResult, AdviserComponent, ListingContext, AdviserOptions } from "./types.js";
-import { BELOW_MARKET_THRESHOLD_PCT } from "./types.js";
+import {
+  BELOW_MARKET_THRESHOLD_PCT,
+  COARSE_REFERENCE_N_THRESHOLD,
+  COARSE_REFERENCE_ABS_DELTA_PCT,
+} from "./types.js";
 import type { Profile } from "../profile.js";
 
 function clamp01(x: number): number { return Math.max(0, Math.min(1, x)); }
@@ -104,6 +108,18 @@ export const valueAdviser: Adviser = {
 
     if (deltaPct !== null && deltaPct < BELOW_MARKET_THRESHOLD_PCT) {
       flags.push("below_market");
+    }
+
+    // Coarse market reference: kommune-level median masks neighborhood variance.
+    // Fires only when delta is large enough that intra-kommune positioning is plausible.
+    const market = ctx.market;
+    if (
+      market !== null &&
+      market.granularity === "kommune" &&
+      market.n_comparables >= COARSE_REFERENCE_N_THRESHOLD &&
+      Math.abs(market.delta_vs_median_pct) > COARSE_REFERENCE_ABS_DELTA_PCT
+    ) {
+      flags.push("coarse_market_reference");
     }
 
     // Diligence gate

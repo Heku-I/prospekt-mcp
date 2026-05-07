@@ -6,6 +6,7 @@ import type { MarketReference } from "../domain/market-reference.js";
 import type { TransitData } from "../domain/transit.js";
 import type { RenovationPatterns } from "../domain/renovation-classifier.js";
 import type { FindingsStore } from "../domain/findings-store.js";
+import type { RegionsData } from "../domain/regions.js";
 
 export type KommuneResolver = (name: string | null | undefined) => { kommuneCode?: string; fylkeCode?: string } | null;
 
@@ -17,6 +18,7 @@ export type ToolContext = {
   renovation: RenovationPatterns;
   findings: FindingsStore;
   kommuneResolver: KommuneResolver;
+  regions: RegionsData;
 };
 
 export type ToolDefinition<TInput, TOutput> = {

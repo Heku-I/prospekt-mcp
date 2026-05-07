@@ -154,6 +154,110 @@ describe("contrarian rules", () => {
     expect(_rulesByName.vague_renovation_top_pick.evaluate(ctx)?.severity).toBe("caution");
   });
 
+  it("intra_kommune_variance fires when a Pareto pick has coarse_market_reference flag from Value adviser", () => {
+    const market = { delta_vs_median_pct: -47, n_comparables: 8103, ref_period: "2024", granularity: "kommune" } as const;
+    const ctx = makeCtx({
+      contexts: [makeListingCtx({ id: "a", kommune: "Oslo", market })],
+      rankedByAdviser: { value: ["a"], lifestyle: ["a"], risk: ["a"] },
+      paretoFrontier: ["a"],
+    });
+    const result = _rulesByName.intra_kommune_variance.evaluate(ctx);
+    expect(result?.severity).toBe("caution");
+    expect(result?.message).toContain("Oslo");
+  });
+
+  it("intra_kommune_variance does NOT fire when n_comparables is small", () => {
+    const market = { delta_vs_median_pct: -30, n_comparables: 200, ref_period: "2024", granularity: "kommune" } as const;
+    const ctx = makeCtx({
+      contexts: [makeListingCtx({ id: "a", kommune: "Slemmestad", market })],
+      rankedByAdviser: { value: ["a"], lifestyle: ["a"], risk: ["a"] },
+      paretoFrontier: ["a"],
+    });
+    expect(_rulesByName.intra_kommune_variance.evaluate(ctx)).toBeNull();
+  });
+
+  it("intra_kommune_variance does NOT fire when listing is not a top pick or Pareto", () => {
+    const market = { delta_vs_median_pct: -47, n_comparables: 8103, ref_period: "2024", granularity: "kommune" } as const;
+    const ctx = makeCtx({
+      contexts: [
+        makeListingCtx({ id: "a", kommune: "Oslo", market }),
+        makeListingCtx({ id: "b", kommune: "Lillestrøm" }),
+      ],
+      rankedByAdviser: { value: ["b","a"], lifestyle: ["b","a"], risk: ["b","a"] },
+      paretoFrontier: ["b"],
+    });
+    expect(_rulesByName.intra_kommune_variance.evaluate(ctx)).toBeNull();
+  });
+
+  it("lifestyle_low_signal fires when ≥half of Pareto picks are scored on compact data", () => {
+    // listings with no description and no features → low signal
+    const ctxs = [
+      makeListingCtx({ id: "a" }),
+      makeListingCtx({ id: "b" }),
+      makeListingCtx({ id: "c" }),
+    ];
+    // remove description so listings register as compact
+    for (const c of ctxs) delete (c.listing as { description?: string }).description;
+    const ctx = makeCtx({
+      profile: { ...baseProfile, must_have: ["terrasse", "garasje"] },
+      contexts: ctxs,
+      paretoFrontier: ["a", "b", "c"],
+      rankedByAdviser: { value: ["a","b","c"], lifestyle: ["a","b","c"], risk: ["a","b","c"] },
+    });
+    const result = _rulesByName.lifestyle_low_signal.evaluate(ctx);
+    expect(result?.severity).toBe("caution");
+  });
+
+  it("lifestyle_low_signal does NOT fire when must_have list is empty", () => {
+    const ctxs = [makeListingCtx({ id: "a" })];
+    for (const c of ctxs) delete (c.listing as { description?: string }).description;
+    const ctx = makeCtx({
+      profile: baseProfile,  // baseProfile has must_have: ["balkong"], replace with empty
+      contexts: ctxs,
+      paretoFrontier: ["a"],
+    });
+    ctx.profile = { ...baseProfile, must_have: [] };
+    expect(_rulesByName.lifestyle_low_signal.evaluate(ctx)).toBeNull();
+  });
+
+  it("suspicious_non_residential fires when a Pareto pick has bedrooms=0 AND area>200", () => {
+    const ctxs = [makeListingCtx({ id: "a" })];
+    (ctxs[0]!.listing as { bedrooms?: number; area_prom?: number; kommune?: string }).bedrooms = 0;
+    (ctxs[0]!.listing as { area_prom?: number }).area_prom = 700;
+    const ctx = makeCtx({
+      contexts: ctxs,
+      paretoFrontier: ["a"],
+      rankedByAdviser: { value: ["a"], lifestyle: ["a"], risk: ["a"] },
+    });
+    const result = _rulesByName.suspicious_non_residential.evaluate(ctx);
+    expect(result?.severity).toBe("caution");
+  });
+
+  it("suspicious_non_residential fires when description contains næring/forretning", () => {
+    const ctxs = [makeListingCtx({ id: "a", description: "Kombinasjonsbygg med butikk i 1.etg og leilighet i 2.etg" })];
+    (ctxs[0]!.listing as { bedrooms?: number; area_prom?: number }).bedrooms = 4;
+    (ctxs[0]!.listing as { area_prom?: number }).area_prom = 200;
+    const ctx = makeCtx({
+      contexts: ctxs,
+      paretoFrontier: ["a"],
+      rankedByAdviser: { value: ["a"], lifestyle: ["a"], risk: ["a"] },
+    });
+    const result = _rulesByName.suspicious_non_residential.evaluate(ctx);
+    expect(result?.severity).toBe("caution");
+  });
+
+  it("suspicious_non_residential does NOT fire on a normal residential listing", () => {
+    const ctxs = [makeListingCtx({ id: "a" })];
+    (ctxs[0]!.listing as { bedrooms?: number; area_prom?: number }).bedrooms = 4;
+    (ctxs[0]!.listing as { area_prom?: number }).area_prom = 150;
+    const ctx = makeCtx({
+      contexts: ctxs,
+      paretoFrontier: ["a"],
+      rankedByAdviser: { value: ["a"], lifestyle: ["a"], risk: ["a"] },
+    });
+    expect(_rulesByName.suspicious_non_residential.evaluate(ctx)).toBeNull();
+  });
+
   it("evaluateContrarianRules returns all triggered rules", () => {
     const profile: Profile = { name: "t", created_at: "x", query_type: "buy", diligence_strictness: "never" };
     const ctx = makeCtx({ profile });

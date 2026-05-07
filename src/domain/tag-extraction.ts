@@ -38,9 +38,22 @@ const TEXT_PATTERNS: { regex: RegExp; tag: Tag }[] = [
   { regex: /hjørne(leilighet)?/i, tag: "corner" },
 ];
 
-function isDetails(l: ListingSummary | ListingDetails): l is ListingDetails {
+export function isDetails(l: ListingSummary | ListingDetails): l is ListingDetails {
   return "description" in l || "features" in l;
 }
+
+// Title-only signals: cheap keyword detection that works on compact summaries.
+// Less reliable than description (titles are short and noisy), so we keep the
+// patterns conservative — single-word feature mentions only.
+const TITLE_PATTERNS: { regex: RegExp; tag: Tag }[] = [
+  { regex: /\bgarasje\b|\btrippelgarasje\b|\bdobbelgarasje\b/i, tag: "garasje" },
+  { regex: /\bterrasse(r|n)?\b/i, tag: "terrasse" },
+  { regex: /\bbalkong(er|en)?\b/i, tag: "balkong" },
+  { regex: /\bhage\b/i, tag: "hage" },
+  { regex: /\bheis\b/i, tag: "heis" },
+  { regex: /\bpeis\b/i, tag: "peis" },
+  { regex: /\bkjeller\b/i, tag: "kjeller" },
+];
 
 export function extractTags(listing: ListingSummary | ListingDetails, transit: TransitData): Tag[] {
   const out = new Set<Tag>();
@@ -57,6 +70,19 @@ export function extractTags(listing: ListingSummary | ListingDetails, transit: T
     const text = listing.description ?? "";
     for (const { regex, tag } of TEXT_PATTERNS) {
       if (regex.test(text)) out.add(tag);
+    }
+  }
+
+  // Title is always present; mine it for cheap signals.
+  // Run both TITLE_PATTERNS (single-word) and TEXT_PATTERNS (multi-word like
+  // "fri utsikt", "sørvendt", "1.etg") against the title.
+  const title = listing.title ?? "";
+  if (title.length > 0) {
+    for (const { regex, tag } of TITLE_PATTERNS) {
+      if (regex.test(title)) out.add(tag);
+    }
+    for (const { regex, tag } of TEXT_PATTERNS) {
+      if (regex.test(title)) out.add(tag);
     }
   }
 

@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { parseHjemSearchHtml, hjemParseUrl, createHjemAdapter } from "../../src/portals/hjem.js";
+import { parseHjemSearchHtml, hjemParseUrl, createHjemAdapter, HjemParserError } from "../../src/portals/hjem.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixturesDir = join(here, "..", "fixtures");
@@ -38,6 +38,13 @@ describe("parseHjemSearchHtml", () => {
     const r = parseHjemSearchHtml(html);
     expect(r.total_estimated).toBe(0);
     expect(r.listings).toHaveLength(0);
+  });
+
+  it("throws HjemParserError when response is an SPA shell with no JSON-LD", () => {
+    const spaShell = `<!DOCTYPE html><html><head><title>Hjem</title>` +
+      `<meta name="version" content="1.94.42-1778158795320">` +
+      `</head><body><div id="app"></div></body></html>`;
+    expect(() => parseHjemSearchHtml(spaShell)).toThrow(HjemParserError);
   });
 });
 

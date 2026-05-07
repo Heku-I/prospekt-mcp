@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { ToolDefinition } from "./types.js";
 import { runSearch } from "../domain/search.js";
 import { shapeListingSummary } from "../domain/response-shaping.js";
+import { resolveRegion } from "../domain/regions.js";
 import type { SearchCriteria, SourceWarning } from "../domain/types.js";
 
 const PORTAL_ENUM = z.enum(["hjem", "finn", "tass"]);
@@ -17,6 +18,8 @@ const searchListingsInput = z.object({
     .object({
       kommune: z.union([z.string(), z.array(z.string())]).optional(),
       postnr: z.union([z.string(), z.array(z.string())]).optional(),
+      kommune_exclude: z.union([z.string(), z.array(z.string())]).optional(),
+      region: z.union([z.string(), z.array(z.string())]).optional(),
     })
     .optional(),
   price_min: z.number().int().nonnegative().optional(),
@@ -64,11 +67,23 @@ export const searchListingsTool: ToolDefinition<SearchListingsInput, SearchListi
     };
     if (input.location) {
       const loc: { kommune?: string[]; postnr?: string[] } = {};
-      const k = asArray(input.location.kommune);
+      const k = asArray(input.location.kommune) ?? [];
       const p = asArray(input.location.postnr);
-      if (k) loc.kommune = k;
+
+      const region = asArray(input.location.region);
+      if (region && region.length > 0) {
+        const resolved = resolveRegion(ctx.regions, region);
+        for (const km of resolved.kommuner) k.push(km);
+        if (resolved.unknown.length > 0) {
+          ctx.logger.warn("region_resolution_unknown", { unknown: resolved.unknown });
+        }
+      }
+
+      if (k.length > 0) loc.kommune = [...new Set(k.map((s) => s.toLowerCase()))];
       if (p) loc.postnr = p;
       if (Object.keys(loc).length > 0) criteria.location = loc;
+      const kx = asArray(input.location.kommune_exclude);
+      if (kx && kx.length > 0) criteria.kommune_exclude = kx;
     }
     if (input.price_min !== undefined) criteria.price_min = input.price_min;
     if (input.price_max !== undefined) criteria.price_max = input.price_max;

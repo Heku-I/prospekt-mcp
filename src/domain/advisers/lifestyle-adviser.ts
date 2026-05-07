@@ -1,5 +1,6 @@
 import type { Adviser, AdviserResult, AdviserComponent, ListingContext, AdviserOptions } from "./types.js";
 import type { Profile, Tag } from "../profile.js";
+import { isDetails } from "../tag-extraction.js";
 
 const TRANSIT_TAGS: Tag[] = ["near_t-bane", "near_trikk", "near_bybane", "near_train", "near_bus", "near_transit"];
 
@@ -11,6 +12,16 @@ function tagCoverage(required: Tag[] | undefined, have: Tag[]): number {
   const missed = required.length - matched;
   // Each missed must-have penalizes 0.15 of the component, on top of the proportion
   return clamp01(matched / required.length - 0.15 * missed);
+}
+
+// Compact-mode coverage: missed must-haves are unobservable, not absent.
+// Reflect proportion of confirmed matches against neutral baseline (0.5).
+function tagCoverageCompact(required: Tag[] | undefined, have: Tag[]): number {
+  if (!required || required.length === 0) return 1;
+  const matched = required.filter((t) => have.includes(t)).length;
+  const proportion = matched / required.length;
+  // 0 confirmed → 0.5 neutral; all confirmed → 1.0
+  return clamp01(0.5 + proportion * 0.5);
 }
 
 function byggeårMatch(actual: number | null | undefined, pref?: Profile["byggeår_pref"]): { value: number; confidence: number } {
@@ -61,15 +72,36 @@ export const lifestyleAdviser: Adviser = {
       };
     }
 
+    const compactMode = !isDetails(ctx.listing);
     const components: AdviserComponent[] = [];
-    components.push({
-      name: "must_have_coverage", value: tagCoverage(profile.must_have as Tag[] | undefined, ctx.tags),
-      weight: 0.5, confidence: 1,
-    });
-    components.push({
-      name: "nice_to_have_coverage", value: tagCoverage(profile.nice_to_have as Tag[] | undefined, ctx.tags),
-      weight: 0.2, confidence: 1,
-    });
+    const must = profile.must_have as Tag[] | undefined;
+    const nice = profile.nice_to_have as Tag[] | undefined;
+    if (compactMode) {
+      // Compact summaries lack `description` and `features`; tag-extraction can
+      // only mine title and transit. Treat unmatched must-haves as unobservable
+      // (neutral baseline), not absent (zero), and lower confidence so the
+      // signal doesn't dominate the composite.
+      components.push({
+        name: "must_have_coverage", value: tagCoverageCompact(must, ctx.tags),
+        weight: 0.5, confidence: 0.4,
+      });
+      components.push({
+        name: "nice_to_have_coverage", value: tagCoverageCompact(nice, ctx.tags),
+        weight: 0.2, confidence: 0.4,
+      });
+      if ((must?.length ?? 0) > 0 || (nice?.length ?? 0) > 0) {
+        flags.push("low_signal_compact_data");
+      }
+    } else {
+      components.push({
+        name: "must_have_coverage", value: tagCoverage(must, ctx.tags),
+        weight: 0.5, confidence: 1,
+      });
+      components.push({
+        name: "nice_to_have_coverage", value: tagCoverage(nice, ctx.tags),
+        weight: 0.2, confidence: 1,
+      });
+    }
     const by = byggeårMatch((ctx.listing as any).byggeår, profile.byggeår_pref);
     components.push({ name: "byggeår_match", value: by.value, weight: 0.1, confidence: by.confidence });
     const ar = areaMatch((ctx.listing as any).area_prom, profile.hard_filters);

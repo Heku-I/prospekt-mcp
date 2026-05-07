@@ -26,6 +26,8 @@ export const profileSchema = z.object({
     bedrooms_min: z.number().int().nonnegative().optional(),
     property_type: z.array(PROPERTY_TYPE).optional(),
     kommune: z.array(z.string()).optional(),
+    kommune_exclude: z.array(z.string()).optional(),
+    region: z.array(z.string()).optional(),
     area_min: z.number().int().nonnegative().optional(),
     area_max: z.number().int().nonnegative().optional(),
   }).optional(),

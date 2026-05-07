@@ -69,4 +69,36 @@ describe("value adviser", () => {
     const r = valueAdviser.evaluate(makeCtx({ market: null }), baseProfile, baseOpts);
     expect(r.confidence).toBeLessThanOrEqual(0.4);
   });
+
+  it("flags coarse_market_reference when granularity=kommune AND n_comparables ≥1000 AND |delta|>15%", () => {
+    const r = valueAdviser.evaluate(
+      makeCtx({ market: { delta_vs_median_pct: -47, n_comparables: 8103, ref_period: "2024", granularity: "kommune" } }),
+      baseProfile, baseOpts,
+    );
+    expect(r.flags).toContain("coarse_market_reference");
+  });
+
+  it("does NOT flag coarse_market_reference for small kommunes", () => {
+    const r = valueAdviser.evaluate(
+      makeCtx({ market: { delta_vs_median_pct: -47, n_comparables: 200, ref_period: "2024", granularity: "kommune" } }),
+      baseProfile, baseOpts,
+    );
+    expect(r.flags).not.toContain("coarse_market_reference");
+  });
+
+  it("does NOT flag coarse_market_reference when delta is small", () => {
+    const r = valueAdviser.evaluate(
+      makeCtx({ market: { delta_vs_median_pct: -5, n_comparables: 8103, ref_period: "2024", granularity: "kommune" } }),
+      baseProfile, baseOpts,
+    );
+    expect(r.flags).not.toContain("coarse_market_reference");
+  });
+
+  it("does NOT flag coarse_market_reference when granularity is fylke", () => {
+    const r = valueAdviser.evaluate(
+      makeCtx({ market: { delta_vs_median_pct: -47, n_comparables: 8103, ref_period: "2024", granularity: "fylke" } }),
+      baseProfile, baseOpts,
+    );
+    expect(r.flags).not.toContain("coarse_market_reference");
+  });
 });

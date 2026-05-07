@@ -19,6 +19,7 @@ import { zodToJsonSchema } from "./util/zod-to-json-schema.js";
 import { loadMarketReference, isStale as isMarketStale, type MarketReference } from "./domain/market-reference.js";
 import { loadTransitStations, isStale as isTransitStale, type TransitData } from "./domain/transit.js";
 import { loadRenovationPatterns, type RenovationPatterns } from "./domain/renovation-classifier.js";
+import { loadRegions, type RegionsData } from "./domain/regions.js";
 import { createFindingsStore } from "./domain/findings-store.js";
 
 async function readPackageVersion(): Promise<string> {
@@ -78,11 +79,17 @@ async function loadRenovationPatternsForStartup(dataRoot: string, logger: Return
   }
 }
 
+async function loadRegionsData(dataRoot: string): Promise<RegionsData> {
+  const raw = await readFile(join(dataRoot, "regions.json"), "utf8");
+  return loadRegions(JSON.parse(raw));
+}
+
 async function loadReferenceData(logger: ReturnType<typeof createLogger>): Promise<{
   market: MarketReference;
   transit: TransitData;
   renovation: RenovationPatterns;
   kommuneResolver: KommuneResolver;
+  regions: RegionsData;
 }> {
   const here = dirname(fileURLToPath(import.meta.url));
   const dataRoot = join(here, "..", "data");
@@ -118,15 +125,27 @@ async function loadReferenceData(logger: ReturnType<typeof createLogger>): Promi
   const renovation = await loadRenovationPatternsForStartup(dataRoot, logger);
   const kommuneResolver = await buildKommuneResolver(dataRoot, logger);
 
+  let regions: RegionsData;
+  try {
+    regions = await loadRegionsData(dataRoot);
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    throw new Error(
+      `Cannot start: data/regions.json missing or unreadable. (${msg})`,
+    );
+  }
+
   logger.info("reference_loaded", {
     market_version: market.version,
     market_entries: market.entries.size,
     transit_version: transit.version,
     transit_stations: transit.stations.length,
     renovation_version: renovation.version,
+    regions_version: regions.version,
+    regions_count: regions.regions.size,
   });
 
-  return { market, transit, renovation, kommuneResolver };
+  return { market, transit, renovation, kommuneResolver, regions };
 }
 
 async function main(): Promise<void> {
@@ -134,36 +153,46 @@ async function main(): Promise<void> {
   const version = await readPackageVersion();
   logger.info("startup", { version });
 
-  const hjem = createHjemAdapter({});
-  const hjemEnv = envOverride("PROSPEKT_HJEM");
-  const hjemGateOpts: { trip: "one_shot"; envOverride?: "off" | "force" } = { trip: "one_shot" };
-  if (hjemEnv) hjemGateOpts.envOverride = hjemEnv;
-  const hjemGate = await createPortalHealthGate(hjem, hjemGateOpts);
-  logger.info("portal_init", { portal: "hjem", enabled: hjemGate.isEnabled() });
-
-  // Finn
-  const finn = createFinnAdapter({});
-  const finnEnv = envOverride("PROSPEKT_FINN");
-  const finnGateOpts: {
+  // Both portals use time-window circuit breaking with escalating cooldowns
+  // (5/15/30/60 min). One transient failure should not lock out a portal for
+  // the whole process lifetime.
+  const portalGateOpts = (env?: "off" | "force"): {
     trip: "time_window";
     windowMs: number;
     thresholdEvents: number;
     cooldownsMs: number[];
     envOverride?: "off" | "force";
-  } = {
-    trip: "time_window",
-    windowMs: 60_000,
-    thresholdEvents: 2,
-    cooldownsMs: [300_000, 900_000, 1_800_000, 3_600_000],
+  } => {
+    const opts: {
+      trip: "time_window";
+      windowMs: number;
+      thresholdEvents: number;
+      cooldownsMs: number[];
+      envOverride?: "off" | "force";
+    } = {
+      trip: "time_window",
+      windowMs: 60_000,
+      thresholdEvents: 2,
+      cooldownsMs: [300_000, 900_000, 1_800_000, 3_600_000],
+    };
+    if (env) opts.envOverride = env;
+    return opts;
   };
-  if (finnEnv) finnGateOpts.envOverride = finnEnv;
-  const finnGate = await createPortalHealthGate(finn, finnGateOpts);
+
+  const hjem = createHjemAdapter({});
+  const hjemEnv = envOverride("PROSPEKT_HJEM");
+  const hjemGate = await createPortalHealthGate(hjem, portalGateOpts(hjemEnv));
+  logger.info("portal_init", { portal: "hjem", enabled: hjemGate.isEnabled() });
+
+  const finn = createFinnAdapter({});
+  const finnEnv = envOverride("PROSPEKT_FINN");
+  const finnGate = await createPortalHealthGate(finn, portalGateOpts(finnEnv));
   logger.info("portal_init", { portal: "finn", enabled: finnGate.isEnabled() });
 
-  const { market, transit, renovation, kommuneResolver } = await loadReferenceData(logger);
+  const { market, transit, renovation, kommuneResolver, regions } = await loadReferenceData(logger);
   const findings = createFindingsStore();
 
-  const ctx: ToolContext = { logger, gates: [hjemGate, finnGate], market, transit, renovation, findings, kommuneResolver };
+  const ctx: ToolContext = { logger, gates: [hjemGate, finnGate], market, transit, renovation, findings, kommuneResolver, regions };
   const toolsByName = new Map<string, AnyToolDefinition>();
   for (const t of toolList) toolsByName.set(t.name, t);
 

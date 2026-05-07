@@ -85,10 +85,38 @@ export async function runSearch(
   }
 
   const deduped = dedupListings(merged);
-  deduped.sort(compareForSort(criteria.sort));
 
-  const truncated = deduped.length > criteria.limit || totalPre > criteria.limit;
-  const listings = deduped.slice(0, criteria.limit);
+  // Post-filter: defense in depth against portals that return listings violating
+  // server-side filters (Finn's bedrooms_from is inclusive of soverom edge cases;
+  // some listings come back as the wrong property_type after dedup). Listings
+  // with null fields pass through — no signal to filter on.
+  let filtered = deduped;
+
+  if (criteria.property_type && criteria.property_type.length > 0) {
+    const allowed = new Set(criteria.property_type);
+    filtered = filtered.filter((l) => l.property_type === null || allowed.has(l.property_type));
+  }
+  if (criteria.bedrooms_min !== undefined) {
+    const min = criteria.bedrooms_min;
+    filtered = filtered.filter((l) => l.bedrooms === null || l.bedrooms >= min);
+  }
+  if (criteria.area_min !== undefined) {
+    const min = criteria.area_min;
+    filtered = filtered.filter((l) => l.area_prom === null || l.area_prom >= min);
+  }
+  if (criteria.area_max !== undefined) {
+    const max = criteria.area_max;
+    filtered = filtered.filter((l) => l.area_prom === null || l.area_prom <= max);
+  }
+  if (criteria.kommune_exclude && criteria.kommune_exclude.length > 0) {
+    const exclude = new Set(criteria.kommune_exclude.map((k) => k.toLowerCase()));
+    filtered = filtered.filter((l) => l.kommune === null || !exclude.has(l.kommune.toLowerCase()));
+  }
+
+  filtered.sort(compareForSort(criteria.sort));
+
+  const truncated = filtered.length > criteria.limit || totalPre > criteria.limit;
+  const listings = filtered.slice(0, criteria.limit);
   const refine_hint = truncated ? buildRefineHint(criteria) : null;
 
   return {

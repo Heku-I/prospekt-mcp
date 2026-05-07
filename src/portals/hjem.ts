@@ -84,8 +84,28 @@ function totalFromMeta(html: string): number | null {
   return null;
 }
 
+export class HjemParserError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "HjemParserError";
+  }
+}
+
+const SPA_SHELL_MARKER = /<div id="app"|<div id="root"|<div id="__next"|<meta name="version" content=/i;
+
 export function parseHjemSearchHtml(html: string): SearchResult {
   const blocks = extractAllJsonLd(html);
+  // Hjem.no migrated to client-side rendering some time after 2026-03. The
+  // SPA shell (~4 KB) ships no JSON-LD; our cheerio-based parser needs the
+  // ItemList block to extract listings. Detect that case explicitly and
+  // throw, so the health gate trips and the user sees a fetch_failed
+  // warning instead of mysteriously zero results.
+  if (blocks.length === 0 && SPA_SHELL_MARKER.test(html)) {
+    throw new HjemParserError(
+      "hjem.no returned an SPA shell with no JSON-LD ItemList. " +
+      "The site likely switched to client-side rendering; parser needs an update.",
+    );
+  }
   const items = findItemList(blocks) ?? [];
   const total_estimated = (() => {
     const meta = totalFromMeta(html);

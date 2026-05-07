@@ -30,6 +30,30 @@ describe("tag extraction", () => {
     expect(tags).toContain("sea_view");
   });
 
+  it("extracts text-derived tags from listing.title (compact summaries)", () => {
+    const tags = extractTags(
+      { id: "x:1", portal: "finn", url: "u",
+        title: "Sørvendt enebolig med trippelgarasje, terrasse og fri utsikt",
+        coordinates: null,
+      } as any,
+      transit,
+    );
+    expect(tags).toContain("south_facing");
+    expect(tags).toContain("garasje");
+    expect(tags).toContain("terrasse");
+    expect(tags).toContain("view");
+  });
+
+  it("title extraction does NOT pick up unrelated keywords", () => {
+    const tags = extractTags(
+      { id: "x:1", portal: "finn", url: "u", title: "Pen leilighet sentralt", coordinates: null } as any,
+      transit,
+    );
+    expect(tags).not.toContain("garasje");
+    expect(tags).not.toContain("terrasse");
+    expect(tags).not.toContain("view");
+  });
+
   it("adds transit tags via coords", () => {
     const tags = extractTags(
       { id: "x:1", portal: "finn", url: "u", title: "t", coordinates: { lat: 59.9264, lng: 10.7053 } } as any,

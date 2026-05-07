@@ -1,0 +1,64 @@
+{
+  "version": "regions_2024",
+  "fetched_at": "2026-05-07T00:00:00Z",
+  "source": {
+    "name": "Curated regional groupings of Norwegian kommuner",
+    "license": "MIT (this repo)",
+    "notes": "Greater Oslo regions are conventional commuter-belt groupings. Asker (post-2020 merger) absorbed Røyken and Hurum; both are treated as west. Bærum is west. Lillestrøm/Lørenskog/Ullensaker/Eidsvoll are east. Nordre Follo/Ås/Frogn/Vestby are south."
+  },
+  "regions": {
+    "greater_oslo_east": {
+      "label": "Greater Oslo (east)",
+      "kommuner": [
+        "lillestrøm",
+        "lørenskog",
+        "ullensaker",
+        "rælingen",
+        "eidsvoll",
+        "nes",
+        "gjerdrum",
+        "nannestad",
+        "hurdal",
+        "aurskog-høland",
+        "enebakk"
+      ]
+    },
+    "greater_oslo_west": {
+      "label": "Greater Oslo (west)",
+      "kommuner": [
+        "bærum",
+        "asker",
+        "drammen",
+        "lier"
+      ]
+    },
+    "greater_oslo_south": {
+      "label": "Greater Oslo (south)",
+      "kommuner": [
+        "nordre follo",
+        "ås",
+        "frogn",
+        "vestby",
+        "nesodden"
+      ]
+    },
+    "greater_oslo_north": {
+      "label": "Greater Oslo (north)",
+      "kommuner": [
+        "nittedal",
+        "lunner",
+        "jevnaker",
+        "gran"
+      ]
+    },
+    "oslo_only": {
+      "label": "Oslo kommune only",
+      "kommuner": ["oslo"]
+    },
+    "greater_oslo_all": {
+      "label": "Greater Oslo (all directions)",
+      "kommuner": ["oslo"],
+      "include_regions": ["greater_oslo_east", "greater_oslo_west", "greater_oslo_south", "greater_oslo_north"]
+    }
+  }
+}

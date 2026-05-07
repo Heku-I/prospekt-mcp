@@ -167,6 +167,96 @@ describe("runSearch — multi-portal fanout with dedup", () => {
     expect(finn.searchSafe).toHaveBeenCalledWith(expect.objectContaining({ limit: 38 }));
   });
 
+  it("post-filters listings by property_type when criteria.property_type is set", async () => {
+    const a = listingFor({ id: "finn:1", property_type: "enebolig" });
+    const b = listingFor({ id: "finn:2", property_type: "tomt" });
+    const c = listingFor({ id: "finn:3", property_type: null });  // unknown classification
+    const finn = mockGate("finn", { listings: [a, b, c], total_estimated: 3 });
+    const result = await runSearch(
+      { query_type: "buy", portals: ["finn"], sort: "newest", limit: 10, property_type: ["enebolig"] },
+      [finn],
+    );
+    const ids = result.listings.map((l) => l.id);
+    expect(ids).toContain("finn:1");
+    expect(ids).not.toContain("finn:2");
+    // Null property_type listings pass through — no signal, conservative behavior
+    expect(ids).toContain("finn:3");
+  });
+
+  it("does NOT filter by property_type when criteria.property_type is empty/undefined", async () => {
+    const a = listingFor({ id: "finn:1", property_type: "tomt" });
+    const finn = mockGate("finn", { listings: [a], total_estimated: 1 });
+    const result = await runSearch(
+      { query_type: "buy", portals: ["finn"], sort: "newest", limit: 10 },
+      [finn],
+    );
+    expect(result.listings.map((l) => l.id)).toContain("finn:1");
+  });
+
+  it("post-filters listings by bedrooms_min strict (drops bedrooms < min, keeps null)", async () => {
+    const a = listingFor({ id: "finn:1", bedrooms: 3 });
+    const b = listingFor({ id: "finn:2", bedrooms: 4 });
+    const c = listingFor({ id: "finn:3", bedrooms: 5 });
+    const d = listingFor({ id: "finn:4", bedrooms: null });
+    const finn = mockGate("finn", { listings: [a, b, c, d], total_estimated: 4 });
+    const result = await runSearch(
+      { query_type: "buy", portals: ["finn"], sort: "newest", limit: 10, bedrooms_min: 4 },
+      [finn],
+    );
+    const ids = result.listings.map((l) => l.id);
+    expect(ids).toEqual(expect.arrayContaining(["finn:2", "finn:3", "finn:4"]));
+    expect(ids).not.toContain("finn:1");
+  });
+
+  it("post-filters listings by area_min strict (drops below, keeps null)", async () => {
+    const a = listingFor({ id: "finn:1", area_prom: 50 });
+    const b = listingFor({ id: "finn:2", area_prom: 90 });
+    const c = listingFor({ id: "finn:3", area_prom: null });
+    const finn = mockGate("finn", { listings: [a, b, c], total_estimated: 3 });
+    const result = await runSearch(
+      { query_type: "buy", portals: ["finn"], sort: "newest", limit: 10, area_min: 80 },
+      [finn],
+    );
+    const ids = result.listings.map((l) => l.id);
+    expect(ids).toEqual(expect.arrayContaining(["finn:2", "finn:3"]));
+    expect(ids).not.toContain("finn:1");
+  });
+
+  it("post-filters listings by kommune_exclude (case-insensitive)", async () => {
+    const a = listingFor({ id: "finn:1", kommune: "Asker" });
+    const b = listingFor({ id: "finn:2", kommune: "Lillestrøm" });
+    const c = listingFor({ id: "finn:3", kommune: "BÆRUM" });
+    const d = listingFor({ id: "finn:4", kommune: "Oslo" });
+    const finn = mockGate("finn", { listings: [a, b, c, d], total_estimated: 4 });
+
+    const result = await runSearch(
+      {
+        query_type: "buy", portals: ["finn"], sort: "newest", limit: 10,
+        kommune_exclude: ["asker", "bærum"],
+      },
+      [finn],
+    );
+
+    const ids = result.listings.map((l) => l.id);
+    expect(ids).toEqual(expect.arrayContaining(["finn:2", "finn:4"]));
+    expect(ids).not.toContain("finn:1");
+    expect(ids).not.toContain("finn:3");
+  });
+
+  it("kommune_exclude does not drop listings with null kommune", async () => {
+    const a = listingFor({ id: "finn:1", kommune: null });
+    const finn = mockGate("finn", { listings: [a], total_estimated: 1 });
+
+    const result = await runSearch(
+      {
+        query_type: "buy", portals: ["finn"], sort: "newest", limit: 10,
+        kommune_exclude: ["asker"],
+      },
+      [finn],
+    );
+    expect(result.listings.map((l) => l.id)).toEqual(["finn:1"]);
+  });
+
   it("uses a higher per-portal fetch limit when only one portal is enabled", async () => {
     const hjem = mockGate("hjem", { listings: [], total_estimated: 0 });
     const finn = mockGate("finn", { listings: [], total_estimated: 0 }, { isEnabled: false });
