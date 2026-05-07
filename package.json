@@ -36,6 +36,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:live": "vitest run -c vitest.live.config.ts",
+    "smoke": "tsx scripts/smoke-test.ts",
     "validate:reference-data": "tsc -p tsconfig.json --noEmit && tsx scripts/validate-reference-data.ts",
     "refresh:ssb-prices": "tsx scripts/refresh-ssb-prices.ts",
     "refresh:transit-stations": "tsx scripts/refresh-transit-stations.ts",
